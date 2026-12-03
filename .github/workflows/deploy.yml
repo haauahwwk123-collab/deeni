@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p docs && unzip -o "173-deeni-web-v15.zip" -d docs
+      - run: mkdir -p docs && unzip -o "$(ls *.zip | head -n1)" -d docs
       - run: |
           git config user.name "deeni-deploy"
           git config user.email "actions@users.noreply.github.com"
