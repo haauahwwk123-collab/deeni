@@ -175,6 +175,7 @@
       };
 
       window.__NOTES = {
+        16: ['🔔 التطبيق بقى بيحدّث نفسه بنفسه: أول ما تنزل نسخة جديدة هيظهرلك تنبيه، واضغط «حمّل النسخة الجديدة» فينزل التحديث ويتثبّت من غير ما تسيب التطبيق', 'إصلاح صوت باب من أبواب حصن المسلم كان مش بيشتغل'],
         15: ['إصلاح تشغيل إذاعة القرآن الكريم على الموبايل', '🕌 متتبع الصلوات: علّم صلواتك كل يوم وتابع سلسلة التزامك', '🌙 تذكير سورة الملك قبل النوم و☀️ تذكير صلاة الضحى — من صفحة الأذكار', '💧 صفحة الطهارة والصلاة: خطوات الوضوء والغُسل وصفة الصلاة بالترتيب', '📖 التفسير الميسّر مع كل آية في المصحف — دوس «إظهار التفسير» في أي سورة', '🔊 اسمع الأذكار صوت في صفحة حصن المسلم — زرار 🔊 جنب كل باب (محتاجة نت)', '📅 محوّل التاريخ من هجري لميلادي والعكس', '🧠 لعبة اختبر معلوماتك: أسئلة دينية بجولة جديدة كل مرة'],
         14: ['إصلاح رقم النسخة تحت الصفحة الرئيسية وإخفاء شريط التحديث وانت على آخر نسخة'],
         13: ['📻 إذاعة القرآن الكريم بث مباشر: من القاهرة ومن مكة المكرمة (محتاجة نت)', '✅ متتبع الختمة: علّم وصلت فين في القرآن وهيحسبلك خطتك', '🏰 حصن المسلم كامل بدون نت', '🌟 قصص الأنبياء مختصرة', '💚 عداد الصلاة على النبي ﷺ', '🤍 إشعار آية اليوم كل صباح + 📤 مشاركتها كارت', '🌌 منبه قيام الليل و🕌 تنبيه الجمعة — من صفحة الأذكار'],
@@ -193,6 +194,42 @@
         b.innerHTML = h; o.appendChild(b); document.body.appendChild(o);
         document.getElementById('dnModalB').onclick = function () { o.remove(); try { cb && cb(); } catch (e) {} };
       };
+      window.__updModal = function (d) {
+        var o = document.createElement('div');
+        o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:22px;direction:rtl';
+        var b = document.createElement('div');
+        b.style.cssText = 'width:100%;max-width:380px;background:linear-gradient(145deg,#17352a,#0e1d17);border:1px solid rgba(232,201,135,.35);border-radius:24px;padding:22px 20px;color:#e9f2ec;font-family:inherit;box-shadow:0 20px 50px rgba(0,0,0,.6)';
+        var h = '<div style="font-size:19px;font-weight:700;color:#e8c987;margin-bottom:10px;text-align:center">🔔 فيه نسخة جديدة من ديني</div>';
+        h += '<div style="font-size:14px;text-align:center;margin-bottom:12px;color:#cfe3d8">نسخة ' + String(d.code).replace(/</g,'') + ' جاهزة — التحديث بينزل فوق الحالي من غير ما تفقد أي حاجة.</div>';
+        var notes = d.notes || [];
+        if (notes.length) {
+          h += '<ul style="margin:0 18px 14px 0;padding:0;line-height:2;font-size:14.5px">';
+          for (var i = 0; i < notes.length; i++) h += '<li>' + String(notes[i]).replace(/</g, '&lt;') + '</li>';
+          h += '</ul>';
+        }
+        h += '<button id="dnUpdDl" style="width:100%;padding:13px;border:0;border-radius:16px;background:linear-gradient(145deg,#e8c987,#b8934f);color:#1a1305;font-family:inherit;font-size:15px;font-weight:700;margin-bottom:10px">حمّل النسخة الجديدة</button>';
+        h += '<button id="dnUpdLater" style="width:100%;padding:11px;border:1px solid rgba(232,201,135,.3);border-radius:16px;background:transparent;color:#cfe3d8;font-family:inherit;font-size:14px">لاحقًا</button>';
+        b.innerHTML = h; o.appendChild(b); document.body.appendChild(o);
+        var done = function () { try { localStorage.setItem('dn_upd_seen', String(d.code)); } catch (e) {} o.remove(); };
+        document.getElementById('dnUpdDl').onclick = function () {
+          var btn = this;
+          if (window.DeeniNative.downloadUpdate) {
+            btn.disabled = true;
+            btn.textContent = '⏳ بيحمّل... 0%';
+            window.__updProgress = function (p) { try { btn.textContent = '⏳ بيحمّل... ' + p + '%'; if (p >= 100) btn.textContent = '✅ اضغط «تثبيت» في الشاشة اللي فتحت'; } catch (e) {} };
+            window.__updDone = function () { done(); };
+            window.__updFail = function () {
+              try { window.DeeniNative.openUrl(String(d.apk || '')); } catch (e) { try { window.open(String(d.apk || ''), '_blank'); } catch (e2) {} }
+              done();
+            };
+            try { window.DeeniNative.downloadUpdate(String(d.apk || '')); } catch (e) { window.__updFail(); }
+          } else {
+            try { window.DeeniNative.openUrl(String(d.apk || '')); } catch (e) { try { window.open(String(d.apk || ''), '_blank'); } catch (e2) {} }
+            done();
+          }
+        };
+        document.getElementById('dnUpdLater').onclick = done;
+      };
       window.__upd = function () {
         if (window.__updDone) return;
         window.__updDone = 1;
@@ -202,9 +239,9 @@
           window.__modal('🎉 الجديد في نسخة ' + code, window.__NOTES[code], 'تمام', function () { localStorage.setItem('dn_seen_code', String(code)); });
         } else if (code > seen) localStorage.setItem('dn_seen_code', String(code));
         try {
-          fetch('/apk-version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-            if (d && d.code > code && localStorage.getItem('dn_upd_seen') !== String(d.code) && !document.getElementById('dnModalB')) {
-              window.__modal('🔔 فيه نسخة جديدة من التطبيق (' + d.code + ')', (d.notes || []).concat(['اطلب النسخة الجديدة وثبّتها فوق القديمة، من غير ما تمسح التطبيق.']), 'تمام', function () { localStorage.setItem('dn_upd_seen', String(d.code)); });
+          fetch('https://haauahwwk123-collab.github.io/deeni/app-version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+            if (d && d.code > code && localStorage.getItem('dn_upd_seen') !== String(d.code) && !document.getElementById('dnUpdDl') && !document.getElementById('dnModalB')) {
+              window.__updModal(d);
             }
           }).catch(function () {});
         } catch (e) {}
