@@ -404,5 +404,16 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').c
   apply();
 })();
 </script>
+<script>
+(function(){
+  try {
+    var k = 'deen_vis', d = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(k) === d) return;
+    var img = new Image();
+    img.onload = function(){ try { localStorage.setItem(k, d); } catch(e){} };
+    img.src = 'https://hits.dwyl.com/haauahwwk123-collab/deeni-web.svg';
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
