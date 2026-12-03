@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1512">
+<title>سُورَةُ العَلَقِ | ديني</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕌</text></svg>">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+
+
+
+
+
+
+
+
+:root{
+  --bg:#0b1512; --bg2:#0f1d18; --card:#122419; --card2:#173022;
+  --gold:#d4af6a; --gold2:#e8c987; --green:#2e8b6a; --green2:#3ba37d;
+  --text:#e9f2ec; --muted:#9db8a8; --border:#234534;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 600px at 50% -10%,#16352a 0%,var(--bg) 55%);color:var(--text);
+  font-family:'Tajawal',sans-serif;min-height:100vh;padding-bottom:40px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{text-align:center;padding:34px 0 10px}
+.site-head .moon{font-size:34px;filter:drop-shadow(0 0 18px rgba(212,175,106,.45))}
+.site-head h1{font-family:'Amiri',serif;font-size:34px;font-weight:700;color:var(--gold2);
+  letter-spacing:.5px;margin-top:4px}
+.site-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.ornament{display:flex;align-items:center;gap:12px;margin:18px auto;max-width:340px}
+.ornament .line{flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold),transparent)}
+.ornament .star{color:var(--gold);font-size:14px}
+/* top bar for inner pages */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,21,18,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);padding:12px 0;margin-bottom:18px}
+.topbar .wrap{display:flex;align-items:center;gap:12px}
+.topbar .back{width:36px;height:36px;border-radius:12px;background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold)}
+.topbar h2{font-family:'Amiri',serif;font-size:20px;color:var(--gold2);font-weight:700;flex:1;text-align:center}
+.topbar .spacer{width:36px}
+/* cards grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 0}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:22px;padding:24px 14px;text-align:center;position:relative;overflow:hidden;
+  transition:transform .15s ease, border-color .2s}
+.card:active{transform:scale(.97)}
+.card::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(200px 90px at 50% -20%,rgba(212,175,106,.14),transparent);pointer-events:none}
+.card .ic{font-size:30px;margin-bottom:10px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.card h3{font-size:17px;font-weight:700;color:var(--text)}
+.card p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+/* list rows */
+.list{display:flex;flex-direction:column;gap:10px;padding:6px 0 20px}
+.row{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--border);border-radius:16px;padding:13px 14px;transition:border-color .2s}
+.row:active{border-color:var(--gold)}
+.num{min-width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-weight:700;font-size:15px;
+  background:radial-gradient(circle,#1b3527 62%,transparent 63%);border:1px solid var(--border);border-radius:50%}
+.row .meta{flex:1;min-width:0}
+.row .meta b{display:block;font-family:'Amiri',serif;font-size:19px;color:var(--text)}
+.row .meta span{font-size:12px;color:var(--muted)}
+.row .tag{font-size:11px;color:var(--gold);background:rgba(212,175,106,.1);border:1px solid rgba(212,175,106,.25);
+  padding:3px 9px;border-radius:20px;white-space:nowrap}
+/* search */
+.search{position:relative;margin:4px 0 16px}
+.search input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:13px 44px 13px 14px;color:var(--text);font-size:15px;font-family:'Tajawal',sans-serif;outline:none}
+.search input:focus{border-color:var(--gold)}
+.search input::placeholder{color:var(--muted)}
+.search .ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+/* quran page */
+.bismillah{text-align:center;font-family:'Scheherazade New',serif;font-size:27px;color:var(--gold2);
+  padding:20px 0 8px}
+.surah-head{text-align:center;padding:8px 0 4px}
+.surah-head .sname{font-family:'Amiri',serif;font-size:26px;color:var(--gold2)}
+.surah-head .sinfo{font-size:12.5px;color:var(--muted);margin-top:4px}
+.quran-text{font-family:'Scheherazade New',serif;font-size:calc(24px * var(--rf,1));line-height:2.15;text-align:justify;
+  background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:20px;padding:22px 18px;margin-top:12px}
+.aya{color:var(--text)}
+.aya-num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
+  margin:0 4px;font-size:14px;color:var(--gold);border:1px solid rgba(212,175,106,.45);border-radius:50%;
+  font-family:'Tajawal',sans-serif;vertical-align:middle;line-height:1}
+.pagenav{display:flex;gap:10px;margin-top:18px}
+.pagenav a{flex:1;text-align:center;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:12px;font-size:14px;color:var(--gold2)}
+.pagenav a.dis{opacity:.35;pointer-events:none}
+.audio-bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:12px 14px;margin-top:12px}
+.audio-bar audio{width:100%;height:38px}
+.audio-bar .who{font-size:12px;color:var(--muted);white-space:nowrap}
+/* hadith */
+.hcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:18px;margin-bottom:12px}
+.hcard h4{font-family:'Amiri',serif;font-size:18px;color:var(--gold2);margin-bottom:10px;
+  display:flex;align-items:center;gap:10px}
+.hcard h4 .num{min-width:32px;height:32px;flex-basis:32px;font-size:13px}
+.hcard p{font-family:'Amiri',serif;font-size:calc(17.5px * var(--rf,1));line-height:1.95;color:var(--text);text-align:justify}
+/* prayer */
+.times{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.time-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);
+  border:1px solid var(--border);border-radius:16px;padding:15px 18px}
+.time-row .pname{font-size:16px;font-weight:700}
+.time-row .ptime{font-size:16px;color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}
+.time-row.next{background:linear-gradient(160deg,#1d4030,#173022);border-color:var(--green2);
+  box-shadow:0 0 24px rgba(46,139,106,.18)}
+.time-row.next .pname::after{content:" · الصلاة القادمة";font-size:11px;color:var(--green2);font-weight:400}
+.hijri{text-align:center;color:var(--muted);font-size:13.5px;margin-top:10px}
+.hijri b{color:var(--gold2)}
+.city-form{display:flex;gap:8px;margin-top:6px}
+.city-form input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 14px;color:var(--text);font-size:14px;font-family:'Tajawal',sans-serif;outline:none}
+.city-form input:focus{border-color:var(--gold)}
+.btn{background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;border:none;border-radius:12px;
+  padding:11px 18px;font-size:14px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer}
+/* adhkar */
+.tabs{display:flex;gap:8px;margin:6px 0 16px;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:5px}
+.tabs a{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:14px;color:var(--muted);font-weight:500}
+.tabs a.on{background:linear-gradient(160deg,#1d4030,#173022);color:var(--gold2);border:1px solid var(--green2)}
+.dhikr{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:18px;margin-bottom:12px;position:relative}
+.dhikr p{font-family:'Amiri',serif;font-size:calc(18px * var(--rf,1));line-height:2;text-align:justify;color:var(--text)}
+.dhikr .count{position:absolute;top:12px;left:12px;font-size:11.5px;color:var(--gold);
+  background:rgba(212,175,106,.1);border:1px solid rgba(212,175,106,.3);padding:3px 10px;border-radius:20px}
+.dhikr .fadl{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7;font-family:'Tajawal',sans-serif}
+/* tasbih */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:9px 16px;
+  font-size:14px;color:var(--muted);cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .15s}
+.pill.on{background:linear-gradient(160deg,#1d4030,#173022);color:var(--gold2);border-color:var(--green2)}
+.tasbih-stage{text-align:center;margin-top:6px}
+.dhikr-display{font-family:'Amiri',serif;font-size:30px;color:var(--gold2);min-height:48px;
+  margin:10px 0 2px;line-height:1.6}
+.tap-circle{width:250px;height:250px;border-radius:50%;margin:18px auto;cursor:pointer;user-select:none;
+  background:radial-gradient(circle at 35% 30%,#1e4432,#122419 70%);border:2px solid var(--green);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 60px rgba(46,139,106,.25),inset 0 0 40px rgba(0,0,0,.35);transition:transform .08s}
+.tap-circle:active{transform:scale(.96)}
+.tap-circle .cnt{font-size:72px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.1}
+.tap-circle .of{font-size:14px;color:var(--muted);margin-top:4px}
+.tap-circle .hint{font-size:12px;color:var(--green2);margin-top:10px}
+.tasbih-actions{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.tasbih-actions .btn.ghost{background:var(--card);color:var(--gold2);border:1px solid var(--border)}
+.progress-line{height:6px;background:var(--card);border-radius:6px;overflow:hidden;margin:16px auto 0;max-width:340px}
+.progress-line i{display:block;height:100%;width:0%;background:linear-gradient(to left,var(--gold),var(--green2));transition:width .2s}
+.done-msg{display:none;margin:16px auto 0;max-width:340px;background:linear-gradient(160deg,#1d4030,#173022);
+  border:1px solid var(--green2);border-radius:16px;padding:16px;color:var(--text);font-size:15px;line-height:1.8}
+.custom-row{display:none;gap:8px;margin-bottom:14px}
+.custom-row input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;color:var(--text);font-size:14px;font-family:'Tajawal',sans-serif;outline:none}
+.custom-row input:focus{border-color:var(--gold)}
+/* offline prep */
+.prep{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.prep .ptxt{font-size:13.5px;color:var(--muted);line-height:1.7}
+.prep .ptxt b{color:var(--gold2)}
+.prep .prow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.prep .pbtn{background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;border:none;
+  border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;
+  font-family:'Tajawal',sans-serif;white-space:nowrap}
+.prep .pbtn:disabled{opacity:.5;cursor:default}
+.prep .ptrack{flex:1;height:6px;background:#0d1b16;border-radius:6px;overflow:hidden}
+.prep .ptrack i{display:block;height:100%;width:0%;background:linear-gradient(to left,var(--gold),var(--green2));transition:width .2s}
+.prep.ready{border-color:var(--green2)}
+.prep.ready .ptxt{color:var(--green2)}
+/* font controls */
+.font-ctrl{position:fixed;bottom:18px;left:14px;z-index:50;display:flex;gap:6px;
+  background:rgba(11,21,18,.92);border:1px solid var(--border);border-radius:22px;padding:5px;
+  backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.font-ctrl button{width:40px;height:36px;border-radius:16px;border:1px solid var(--border);
+  background:var(--card);color:var(--gold2);font-size:15px;font-weight:800;cursor:pointer;
+  font-family:'Tajawal',sans-serif}
+.font-ctrl button:active{background:var(--green);color:#fff}
+/* footer / misc */
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;padding-top:18px;
+  border-top:1px solid var(--border)}
+.foot b{color:var(--gold)}
+.dedic{font-family:'Amiri',serif;font-size:13.5px;color:var(--gold);opacity:.8;margin-top:7px;line-height:1.7}
+.err{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;
+  text-align:center;color:var(--muted);font-size:14.5px;line-height:1.8;margin-top:14px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}.card h3{font-size:15px}}
+/* adhan + notifications */
+.adh-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:16px;margin-top:14px}
+.adh-title{font-size:15.5px;font-weight:800;color:var(--gold2);margin-bottom:10px}
+.adh-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adh-row select{flex:1;min-width:140px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:10px 12px;color:var(--text);font-size:14px;font-family:'Tajawal',sans-serif;outline:none}
+.adh-play{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;flex:0 0 46px;
+  background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;font-size:18px}
+.adh-pills{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.adh-pills .pill.on{background:linear-gradient(160deg,#1d4030,#173022);color:var(--gold2);border-color:var(--green2)}
+.adh-banner{display:none;background:linear-gradient(160deg,#1d4030,#173022);border:1px solid var(--green2);
+  border-radius:16px;padding:16px;margin-top:14px;text-align:center;font-size:16px;color:var(--text)}
+/* audio offline download */
+.aud-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.8}
+.aud-note b{color:var(--gold2)}
+.aud-dl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.aud-dl .pbtn{background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;border:none;
+  border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:'Tajawal',sans-serif;white-space:nowrap}
+.aud-dl .pbtn:disabled{opacity:.5;cursor:default}
+.aud-bar{flex:1;min-width:110px;height:6px;background:#0d1b16;border-radius:6px;overflow:hidden;display:none}
+.aud-bar i{display:block;height:100%;width:0%;background:linear-gradient(to left,var(--gold),var(--green2));transition:width .2s}
+.aud-status{font-size:12.5px;color:var(--green2);line-height:1.6}
+.tafsir{display:none;background:#0f2419;border-right:3px solid var(--green2,#2d6a4f);border-radius:8px;padding:8px 12px;margin:6px 0 12px;font-size:14px;line-height:1.9;color:#c9d8cd}
+body.night{filter:brightness(.82) saturate(.88)}
+.ayah-day{background:linear-gradient(160deg,#1d4030,#142b1e);border:1px solid #2d6a4f;border-radius:14px;padding:14px;margin:0 0 14px;text-align:center}
+.ayah-day .t{font-size:17px;line-height:2;color:#e8e0cf}
+.ayah-day .r{font-size:12px;color:#d4af6a;margin-top:6px}
+/* glass style */
+.dhikr .count{position:static !important;display:inline-block;margin:0 0 8px}
+body{background:radial-gradient(900px 520px at 85% -5%,rgba(59,163,125,.35),transparent 60%),radial-gradient(700px 500px at 5% 35%,rgba(212,175,106,.16),transparent 60%),linear-gradient(180deg,#0b1512,#081210) !important}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035)) !important;border:1px solid rgba(232,201,135,.22) !important;border-radius:24px !important;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 22px rgba(59,163,125,.06)}
+.card .ic{width:54px;height:54px;line-height:54px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(145deg,rgba(232,201,135,.28),rgba(46,139,106,.20));border:1px solid rgba(232,201,135,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.3);font-size:27px}
+.pbtn,.btn{border:0 !important;border-radius:16px !important;box-shadow:0 6px 18px rgba(212,175,106,.25),inset 0 1px 0 rgba(255,255,255,.45)}
+.pbtn{background:linear-gradient(145deg,rgba(232,201,135,.95),rgba(184,147,79,.92)) !important;padding:11px 20px !important}
+.ayah-day,.adh-card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03)) !important;border:1px solid rgba(232,201,135,.2) !important;border-radius:22px !important;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.moon{filter:drop-shadow(0 0 22px rgba(232,201,135,.6))}
+
+html,body{-webkit-tap-highlight-color:transparent}a,button,.card,.pbtn,.btn,.pill,select,input,label{touch-action:manipulation}a,button,.card,.pbtn,.btn,.pill{transition:transform .12s ease,filter .12s ease}.card:active,.pbtn:active,.btn:active,.pill:active,button:active{transform:scale(.96);filter:brightness(1.15)}
+</style>
+<link rel="stylesheet" href="/__fonts.css"><script src="/web.js"></script>
+<script src="/inject.js"></script>
+</head>
+<body>
+<div id="updBar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:linear-gradient(160deg,#1d4030,#173022);border-top:1px solid var(--green2);padding:12px 16px;text-align:center;box-shadow:0 -4px 20px rgba(0,0,0,.4)">
+  <span style="font-size:14px">🔄 فيه نسخة جديدة من ديني!</span>
+  <button class="pbtn" style="margin-right:12px" onclick="doUpdate(this)">حدّث الآن</button>
+</div>
+
+<div class="topbar"><div class="wrap">
+  <a class="back" href="/quran">←</a><h2>سُورَةُ العَلَقِ</h2><div class="spacer"></div>
+</div></div>
+<div class="wrap">
+  <div class="surah-head">
+    <div class="sname">سُورَةُ العَلَقِ</div>
+    <div class="sinfo">مكية · 19 آية</div>
+  </div>
+  <div class="audio-bar">
+    <audio controls preload="none" id="aud" src="/audio-src/96.mp3"></audio>
+  </div>
+  <div class="aud-note">🎧 التلاوة بصوت الشيخ
+    <select id="audReciter" onchange="audReciterChange()" style="font-family:inherit;font-size:14px;background:#142b1e;color:#e8e0cf;border:1px solid #234a34;border-radius:8px;padding:4px 8px">
+      <option value="alafasy">مشاري راشد العفاسي</option>
+      <option value="abdulbasit">عبد الباسط عبد الصمد</option>
+      <option value="husary">محمود خليل الحصري</option>
+      <option value="minshawi">محمد صديق المنشاوي</option>
+      <option value="maher">ماهر المعيقلي</option>
+      <option value="yasser">ياسر الدوسري</option>
+      <option value="ghamdi">سعد الغامدي</option>
+      <option value="sudais">عبد الرحمن السديس</option>
+      <option value="shuraim">سعود الشريم</option>
+      <option value="ajmi">أحمد بن علي العجمي</option>
+      <option value="abbad">فارس عباد</option>
+    </select>
+    — الاستماع المباشر يحتاج إنترنت، أو حمّل السورة مرة واحدة واسمعها بعدها بدون نت.</div>
+  <div style="text-align:center;margin-bottom:10px">
+    <button class="pbtn" id="tafBtn" onclick="tafToggle()">📖 إظهار التفسير الميسّر</button>
+    <div class="aud-note" style="margin-top:6px">التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف، محفوظ داخل التطبيق ويعمل بدون نت.</div>
+  </div>
+  <div class="aud-dl">
+    <button class="pbtn" id="audBtn" onclick="audAct()">⬇ تحميل التلاوة</button>
+    <div class="aud-bar" id="audBarWrap"><i id="audBar"></i></div>
+    <span class="aud-status" id="audStatus"></span>
+  </div>
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="quran-text"><span class="aya">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</span><span class="aya-num">1</span><span class="aya">خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ</span><span class="aya-num">2</span><span class="aya">ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ</span><span class="aya-num">3</span><span class="aya">ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ</span><span class="aya-num">4</span><span class="aya">عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ</span><span class="aya-num">5</span><span class="aya">كَلَّآ إِنَّ ٱلْإِنسَٰنَ لَيَطْغَىٰٓ</span><span class="aya-num">6</span><span class="aya">أَن رَّءَاهُ ٱسْتَغْنَىٰٓ</span><span class="aya-num">7</span><span class="aya">إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ</span><span class="aya-num">8</span><span class="aya">أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ</span><span class="aya-num">9</span><span class="aya">عَبْدًا إِذَا صَلَّىٰٓ</span><span class="aya-num">10</span><span class="aya">أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ</span><span class="aya-num">11</span><span class="aya">أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ</span><span class="aya-num">12</span><span class="aya">أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ</span><span class="aya-num">13</span><span class="aya">أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ</span><span class="aya-num">14</span><span class="aya">كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ</span><span class="aya-num">15</span><span class="aya">نَاصِيَةٍۢ كَٰذِبَةٍ خَاطِئَةٍۢ</span><span class="aya-num">16</span><span class="aya">فَلْيَدْعُ نَادِيَهُۥ</span><span class="aya-num">17</span><span class="aya">سَنَدْعُ ٱلزَّبَانِيَةَ</span><span class="aya-num">18</span><span class="aya">كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩</span><span class="aya-num">19</span></div>
+  <div class="pagenav">
+    <a href="/quran/95" class="">‹ السورة السابقة</a>
+    <a href="/quran/97" class="">السورة التالية ›</a>
+  </div>
+  <div class="font-ctrl">
+<button onclick="deenFont(-0.1)" title="تصغير الخط">أ−</button>
+<button onclick="deenFont(0.1)" title="تكبير الخط">أ+</button>
+</div><div class="foot">صُنع بـ ❤️ بواسطة <b>hassan_ahmed</b>
+<div class="dedic">صدقة جارية على روح ستّي وسيّدي الله يرحمهم</div></div>
+</div>
+<script>
+var SURAH_N = 96;
+var SURAH_NAME = "\u0633\u064f\u0648\u0631\u064e\u0629\u064f \u0627\u0644\u0639\u064e\u0644\u064e\u0642\u0650";
+var TAFSIR = {"1": "\u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0645\u064f\u0641\u0652\u062a\u064e\u062a\u0650\u062d\u064b\u0627 \u0628\u0627\u0633\u0645 \u0631\u0628\u0643 \u0627\u0644\u0645\u062a\u0641\u0631\u062f \u0628\u0627\u0644\u062e\u0644\u0642\u060c \u0627\u0644\u0630\u064a \u062e\u0644\u0642 \u0643\u0644 \u0625\u0646\u0633\u0627\u0646 \u0645\u0646 \u0642\u0637\u0639\u0629 \u062f\u0645 \u063a\u0644\u064a\u0638 \u0623\u062d\u0645\u0631. \u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643\u060c \u0648\u0625\u0646 \u0631\u0628\u0643 \u0644\u0643\u062b\u064a\u0631 \u0627\u0644\u0625\u062d\u0633\u0627\u0646 \u0648\u0627\u0633\u0639 \u0627\u0644\u062c\u0648\u062f\u060c \u0627\u0644\u0630\u064a \u0639\u0644\u0651\u064e\u0645 \u062e\u0644\u0642\u0647 \u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0628\u0627\u0644\u0642\u0644\u0645\u060c \u0639\u0644\u0651\u064e\u0645 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0645\u0627 \u0644\u0645 \u064a\u0643\u0646 \u064a\u0639\u0644\u0645\u060c \u0648\u0646\u0642\u0644\u0647 \u0645\u0646 \u0638\u0644\u0645\u0629 \u0627\u0644\u062c\u0647\u0644 \u0625\u0644\u0649 \u0646\u0648\u0631 \u0627\u0644\u0639\u0644\u0645.", "10": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "11": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "12": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "13": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "14": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "15": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "16": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "17": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "18": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "19": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647.", "2": "\u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0645\u064f\u0641\u0652\u062a\u064e\u062a\u0650\u062d\u064b\u0627 \u0628\u0627\u0633\u0645 \u0631\u0628\u0643 \u0627\u0644\u0645\u062a\u0641\u0631\u062f \u0628\u0627\u0644\u062e\u0644\u0642\u060c \u0627\u0644\u0630\u064a \u062e\u0644\u0642 \u0643\u0644 \u0625\u0646\u0633\u0627\u0646 \u0645\u0646 \u0642\u0637\u0639\u0629 \u062f\u0645 \u063a\u0644\u064a\u0638 \u0623\u062d\u0645\u0631. \u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643\u060c \u0648\u0625\u0646 \u0631\u0628\u0643 \u0644\u0643\u062b\u064a\u0631 \u0627\u0644\u0625\u062d\u0633\u0627\u0646 \u0648\u0627\u0633\u0639 \u0627\u0644\u062c\u0648\u062f\u060c \u0627\u0644\u0630\u064a \u0639\u0644\u0651\u064e\u0645 \u062e\u0644\u0642\u0647 \u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0628\u0627\u0644\u0642\u0644\u0645\u060c \u0639\u0644\u0651\u064e\u0645 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0645\u0627 \u0644\u0645 \u064a\u0643\u0646 \u064a\u0639\u0644\u0645\u060c \u0648\u0646\u0642\u0644\u0647 \u0645\u0646 \u0638\u0644\u0645\u0629 \u0627\u0644\u062c\u0647\u0644 \u0625\u0644\u0649 \u0646\u0648\u0631 \u0627\u0644\u0639\u0644\u0645.", "3": "\u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0645\u064f\u0641\u0652\u062a\u064e\u062a\u0650\u062d\u064b\u0627 \u0628\u0627\u0633\u0645 \u0631\u0628\u0643 \u0627\u0644\u0645\u062a\u0641\u0631\u062f \u0628\u0627\u0644\u062e\u0644\u0642\u060c \u0627\u0644\u0630\u064a \u062e\u0644\u0642 \u0643\u0644 \u0625\u0646\u0633\u0627\u0646 \u0645\u0646 \u0642\u0637\u0639\u0629 \u062f\u0645 \u063a\u0644\u064a\u0638 \u0623\u062d\u0645\u0631. \u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643\u060c \u0648\u0625\u0646 \u0631\u0628\u0643 \u0644\u0643\u062b\u064a\u0631 \u0627\u0644\u0625\u062d\u0633\u0627\u0646 \u0648\u0627\u0633\u0639 \u0627\u0644\u062c\u0648\u062f\u060c \u0627\u0644\u0630\u064a \u0639\u0644\u0651\u064e\u0645 \u062e\u0644\u0642\u0647 \u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0628\u0627\u0644\u0642\u0644\u0645\u060c \u0639\u0644\u0651\u064e\u0645 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0645\u0627 \u0644\u0645 \u064a\u0643\u0646 \u064a\u0639\u0644\u0645\u060c \u0648\u0646\u0642\u0644\u0647 \u0645\u0646 \u0638\u0644\u0645\u0629 \u0627\u0644\u062c\u0647\u0644 \u0625\u0644\u0649 \u0646\u0648\u0631 \u0627\u0644\u0639\u0644\u0645.", "4": "\u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0645\u064f\u0641\u0652\u062a\u064e\u062a\u0650\u062d\u064b\u0627 \u0628\u0627\u0633\u0645 \u0631\u0628\u0643 \u0627\u0644\u0645\u062a\u0641\u0631\u062f \u0628\u0627\u0644\u062e\u0644\u0642\u060c \u0627\u0644\u0630\u064a \u062e\u0644\u0642 \u0643\u0644 \u0625\u0646\u0633\u0627\u0646 \u0645\u0646 \u0642\u0637\u0639\u0629 \u062f\u0645 \u063a\u0644\u064a\u0638 \u0623\u062d\u0645\u0631. \u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643\u060c \u0648\u0625\u0646 \u0631\u0628\u0643 \u0644\u0643\u062b\u064a\u0631 \u0627\u0644\u0625\u062d\u0633\u0627\u0646 \u0648\u0627\u0633\u0639 \u0627\u0644\u062c\u0648\u062f\u060c \u0627\u0644\u0630\u064a \u0639\u0644\u0651\u064e\u0645 \u062e\u0644\u0642\u0647 \u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0628\u0627\u0644\u0642\u0644\u0645\u060c \u0639\u0644\u0651\u064e\u0645 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0645\u0627 \u0644\u0645 \u064a\u0643\u0646 \u064a\u0639\u0644\u0645\u060c \u0648\u0646\u0642\u0644\u0647 \u0645\u0646 \u0638\u0644\u0645\u0629 \u0627\u0644\u062c\u0647\u0644 \u0625\u0644\u0649 \u0646\u0648\u0631 \u0627\u0644\u0639\u0644\u0645.", "5": "\u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643 \u0645\u0646 \u0627\u0644\u0642\u0631\u0622\u0646 \u0645\u064f\u0641\u0652\u062a\u064e\u062a\u0650\u062d\u064b\u0627 \u0628\u0627\u0633\u0645 \u0631\u0628\u0643 \u0627\u0644\u0645\u062a\u0641\u0631\u062f \u0628\u0627\u0644\u062e\u0644\u0642\u060c \u0627\u0644\u0630\u064a \u062e\u0644\u0642 \u0643\u0644 \u0625\u0646\u0633\u0627\u0646 \u0645\u0646 \u0642\u0637\u0639\u0629 \u062f\u0645 \u063a\u0644\u064a\u0638 \u0623\u062d\u0645\u0631. \u0627\u0642\u0631\u0623 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0646\u0628\u064a- \u0645\u0627 \u0623\u064f\u0646\u0632\u0644 \u0625\u0644\u064a\u0643\u060c \u0648\u0625\u0646 \u0631\u0628\u0643 \u0644\u0643\u062b\u064a\u0631 \u0627\u0644\u0625\u062d\u0633\u0627\u0646 \u0648\u0627\u0633\u0639 \u0627\u0644\u062c\u0648\u062f\u060c \u0627\u0644\u0630\u064a \u0639\u0644\u0651\u064e\u0645 \u062e\u0644\u0642\u0647 \u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0628\u0627\u0644\u0642\u0644\u0645\u060c \u0639\u0644\u0651\u064e\u0645 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0645\u0627 \u0644\u0645 \u064a\u0643\u0646 \u064a\u0639\u0644\u0645\u060c \u0648\u0646\u0642\u0644\u0647 \u0645\u0646 \u0638\u0644\u0645\u0629 \u0627\u0644\u062c\u0647\u0644 \u0625\u0644\u0649 \u0646\u0648\u0631 \u0627\u0644\u0639\u0644\u0645.", "6": "\u062d\u0642\u064b\u0627 \u0625\u0646 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0644\u064a\u062a\u062c\u0627\u0648\u0632 \u062d\u062f\u0648\u062f \u0627\u0644\u0644\u0647 \u0625\u0630\u0627 \u0623\u0628\u0637\u0631\u0647 \u0627\u0644\u063a\u0646\u0649\u060c \u0641\u0644\u064a\u0639\u0644\u0645 \u0643\u0644 \u0637\u0627\u063a\u064a\u0629 \u0623\u0646 \u0627\u0644\u0645\u0635\u064a\u0631 \u0625\u0644\u0649 \u0627\u0644\u0644\u0647\u060c \u0641\u064a\u062c\u0627\u0632\u064a \u0643\u0644\u0651\u064e \u0625\u0646\u0633\u0627\u0646 \u0628\u0639\u0645\u0644\u0647.", "7": "\u062d\u0642\u064b\u0627 \u0625\u0646 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0644\u064a\u062a\u062c\u0627\u0648\u0632 \u062d\u062f\u0648\u062f \u0627\u0644\u0644\u0647 \u0625\u0630\u0627 \u0623\u0628\u0637\u0631\u0647 \u0627\u0644\u063a\u0646\u0649\u060c \u0641\u0644\u064a\u0639\u0644\u0645 \u0643\u0644 \u0637\u0627\u063a\u064a\u0629 \u0623\u0646 \u0627\u0644\u0645\u0635\u064a\u0631 \u0625\u0644\u0649 \u0627\u0644\u0644\u0647\u060c \u0641\u064a\u062c\u0627\u0632\u064a \u0643\u0644\u0651\u064e \u0625\u0646\u0633\u0627\u0646 \u0628\u0639\u0645\u0644\u0647.", "8": "\u062d\u0642\u064b\u0627 \u0625\u0646 \u0627\u0644\u0625\u0646\u0633\u0627\u0646 \u0644\u064a\u062a\u062c\u0627\u0648\u0632 \u062d\u062f\u0648\u062f \u0627\u0644\u0644\u0647 \u0625\u0630\u0627 \u0623\u0628\u0637\u0631\u0647 \u0627\u0644\u063a\u0646\u0649\u060c \u0641\u0644\u064a\u0639\u0644\u0645 \u0643\u0644 \u0637\u0627\u063a\u064a\u0629 \u0623\u0646 \u0627\u0644\u0645\u0635\u064a\u0631 \u0625\u0644\u0649 \u0627\u0644\u0644\u0647\u060c \u0641\u064a\u062c\u0627\u0632\u064a \u0643\u0644\u0651\u064e \u0625\u0646\u0633\u0627\u0646 \u0628\u0639\u0645\u0644\u0647.", "9": "\u0623\u0631\u0623\u064a\u062a \u0623\u0639\u062c\u0628 \u0645\u0650\u0646 \u0637\u063a\u064a\u0627\u0646 \u0647\u0630\u0627 \u0627\u0644\u0631\u062c\u0644 (\u0648\u0647\u0648 \u0623\u0628\u0648 \u062c\u0647\u0644) \u0627\u0644\u0630\u064a \u064a\u0646\u0647\u0649 \u0639\u0628\u062f\u064b\u0627 \u0644\u0646\u0627 \u0625\u0630\u0627 \u0635\u0644\u0651\u064e\u0649 \u0644\u0631\u0628\u0647 (\u0648\u0647\u0648 \u0645\u062d\u0645\u062f \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645)\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0627\u0646 \u0627\u0644\u0645\u0646\u0647\u064a \u0639\u0646 \u0627\u0644\u0635\u0644\u0627\u0629 \u0639\u0644\u0649 \u0627\u0644\u0647\u062f\u0649 \u0641\u0643\u064a\u0641 \u064a\u0646\u0647\u0627\u0647\u061f \u0623\u0648 \u0625\u0646 \u0643\u0627\u0646 \u0622\u0645\u0631\u064b\u0627 \u063a\u064a\u0631\u0647 \u0628\u0627\u0644\u062a\u0642\u0648\u0649 \u0623\u064a\u0646\u0647\u0627\u0647 \u0639\u0646 \u0630\u0644\u0643\u061f \u0623\u0631\u0623\u064a\u062a \u0625\u0646 \u0643\u0630\u0651\u064e\u0628 \u0647\u0630\u0627 \u0627\u0644\u0646\u0627\u0647\u064a \u0628\u0645\u0627 \u064a\u064f\u062f\u0639\u0649 \u0625\u0644\u064a\u0647\u060c \u0648\u0623\u0639\u0631\u0636 \u0639\u0646\u0647\u060c \u0623\u0644\u0645 \u064a\u0639\u0644\u0645 \u0628\u0623\u0646 \u0627\u0644\u0644\u0647 \u064a\u0631\u0649 \u0643\u0644 \u0645\u0627 \u064a\u0641\u0639\u0644\u061f \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u064a\u0632\u0639\u0645 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0644\u0626\u0646 \u0644\u0645 \u064a\u0631\u062c\u0639 \u0647\u0630\u0627 \u0639\u0646 \u0634\u0642\u0627\u0642\u0647 \u0648\u0623\u0630\u0627\u0647 \u0644\u0646\u0623\u062e\u0630\u0646\u0651\u064e \u0628\u0645\u0642\u062f\u0651\u064e\u0645 \u0631\u0623\u0633\u0647 \u0623\u062e\u0630\u064b\u0627 \u0639\u0646\u064a\u0641\u064b\u0627\u060c \u0648\u064a\u064f\u0637\u0631\u062d \u0641\u064a \u0627\u0644\u0646\u0627\u0631\u060c \u0646\u0627\u0635\u064a\u062a\u0647 \u0646\u0627\u0635\u064a\u0629 \u0643\u0627\u0630\u0628\u0629 \u0641\u064a \u0645\u0642\u0627\u0644\u0647\u0627\u060c \u062e\u0627\u0637\u0626\u0629 \u0641\u064a \u0623\u0641\u0639\u0627\u0644\u0647\u0627. \u0641\u0644\u064a\u064f\u062d\u0652\u0636\u0650\u0631 \u0647\u0630\u0627 \u0627\u0644\u0637\u0627\u063a\u064a\u0629 \u0623\u0647\u0644 \u0646\u0627\u062f\u064a\u0647 \u0627\u0644\u0630\u064a\u0646 \u064a\u0633\u062a\u0646\u0635\u0631 \u0628\u0647\u0645\u060c \u0633\u0646\u062f\u0639\u0648 \u0645\u0644\u0627\u0626\u0643\u0629 \u0627\u0644\u0639\u0630\u0627\u0628. \u0644\u064a\u0633 \u0627\u0644\u0623\u0645\u0631 \u0639\u0644\u0649 \u0645\u0627 \u064a\u0638\u0646 \u0623\u0628\u0648 \u062c\u0647\u0644\u060c \u0625\u0646\u0647 \u0644\u0646 \u064a\u0646\u0627\u0644\u0643 -\u0623\u064a\u0647\u0627 \u0627\u0644\u0631\u0633\u0648\u0644- \u0628\u0633\u0648\u0621\u060c \u0641\u0644\u0627 \u062a\u0637\u0639\u0647 \u0641\u064a\u0645\u0627 \u062f\u0639\u0627\u0643 \u0625\u0644\u064a\u0647 \u0645\u0650\u0646 \u062a\u064e\u0631\u0652\u0643 \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0627\u0633\u062c\u062f \u0644\u0631\u0628\u0643 \u0648\u0627\u0642\u062a\u0631\u0628 \u0645\u0646\u0647 \u0628\u0627\u0644\u062a\u062d\u0628\u0628 \u0625\u0644\u064a\u0647 \u0628\u0637\u0627\u0639\u062a\u0647."};
+var tafOn = false, tafBuilt = false;
+function tafToggle(){
+  tafOn = !tafOn;
+  document.getElementById('tafBtn').textContent = tafOn ? '📖 إخفاء التفسير' : '📖 إظهار التفسير الميسّر';
+  if (!tafBuilt) {
+    document.querySelectorAll('.aya-num').forEach(function(el){
+      var t = TAFSIR[el.textContent.trim()];
+      if (t) { var d = document.createElement('div'); d.className = 'tafsir'; d.textContent = t; el.after(d); }
+    });
+    tafBuilt = true;
+  }
+  document.querySelectorAll('.tafsir').forEach(function(d){ d.style.display = tafOn ? 'block' : 'none'; });
+}
+// khatma tracking: remember last read ayah
+var khT = null;
+window.addEventListener('scroll', function(){
+  if (khT) return;
+  khT = setTimeout(function(){
+    khT = null;
+    var nums = document.querySelectorAll('.aya-num'), cur = 1;
+    for (var i = 0; i < nums.length; i++) {
+      if (nums[i].getBoundingClientRect().top < 120) cur = parseInt(nums[i].textContent.trim(), 10) || cur;
+      else break;
+    }
+    try { localStorage.setItem('deen_khatma', JSON.stringify({n: SURAH_N, a: cur, name: SURAH_NAME})); } catch(e){}
+  }, 700);
+});
+// resume at a marked ayah
+(function(){
+  if (location.hash.indexOf('#a') === 0) {
+    var want = location.hash.slice(2);
+    var nums = document.querySelectorAll('.aya-num');
+    for (var i = 0; i < nums.length; i++) {
+      if (nums[i].textContent.trim() === want) { nums[i].scrollIntoView({block: 'center'}); break; }
+    }
+  }
+})();
+var AUD_CACHE = "deen-audio-v1";
+var RECITER = localStorage.getItem("deen_reciter") || "alafasy";
+function audCDN(r){ return "/audio-src/" + r + "/" + SURAH_N + ".mp3"; }
+function audKEY(r){ return "/audio/" + r + "/" + SURAH_N + ".mp3"; }
+var AUD_CDN = audCDN(RECITER);
+var AUD_KEY = audKEY(RECITER);
+(function(){ var s = document.getElementById("audReciter"); if (s) s.value = RECITER; document.getElementById("aud").src = AUD_CDN; })();
+function audReciterChange(){
+  RECITER = document.getElementById("audReciter").value;
+  try { localStorage.setItem("deen_reciter", RECITER); } catch(e){}
+  AUD_CDN = audCDN(RECITER); AUD_KEY = audKEY(RECITER);
+  audState = "none"; audSize = 0;
+  document.getElementById("aud").src = AUD_CDN;
+  audCheck();
+}
+var audState = "none", audSize = 0;
+function audIdx(){ try { return JSON.parse(localStorage.getItem("deen_audio_idx")) || {}; } catch(e){ return {}; } }
+function audIdxSave(x){ try { localStorage.setItem("deen_audio_idx", JSON.stringify(x)); } catch(e){} }
+function fmtMB(b){ var m = b/1048576; return (m >= 100 ? Math.round(m) : Math.round(m*10)/10) + " ميجا"; }
+async function audCheck(){
+  try {
+    var c = await caches.open(AUD_CACHE);
+    var hit = await c.match(AUD_KEY);
+    if (!hit && RECITER === "alafasy") hit = await c.match("/audio/" + SURAH_N + ".mp3");
+    if (hit) {
+      var blob = await hit.blob();
+      audSize = blob.size; audState = "downloaded";
+      document.getElementById("aud").src = AUD_KEY;
+    } else {
+      try {
+        var h = await fetch(AUD_CDN, {headers: {Range: "bytes=0-0"}});
+        var cr = h.headers.get("content-range") || "";
+        var m = /\/(\d+)$/.exec(cr);
+        var len = m ? parseInt(m[1], 10) : parseInt(h.headers.get("content-length") || "0", 10);
+        if (len > 0) audSize = len;
+      } catch(e2) {}
+    }
+  } catch(e) {}
+  audUI();
+}
+function audUI(){
+  var btn = document.getElementById("audBtn"), st = document.getElementById("audStatus"),
+      bw = document.getElementById("audBarWrap");
+  if (audState === "downloaded") {
+    btn.disabled = false; btn.textContent = "🗑 حذف من الجهاز";
+    st.innerHTML = "✅ التلاوة محفوظة على جهازك (" + fmtMB(audSize) + ") — تسمعها بدون نت";
+    bw.style.display = "none";
+  } else if (audState === "busy") {
+    btn.disabled = true; btn.textContent = "جاري التحميل...";
+    bw.style.display = "block";
+  } else {
+    btn.disabled = false;
+    btn.textContent = "⬇ حمّل التلاوة للاستماع بدون نت" + (audSize ? " (" + fmtMB(audSize) + ")" : "");
+    st.textContent = audSize ? "التحميل مرة واحدة وأنت متصل بالنت" : "الحجم هيظهر لما تكون متصل";
+    bw.style.display = "none";
+  }
+}
+async function audAct(){
+  if (audState === "downloaded") {
+    if (!confirm("تحذف تلاوة السورة من جهازك؟")) return;
+    var c = await caches.open(AUD_CACHE);
+    await c.delete(AUD_KEY);
+    await c.delete("/audio/" + SURAH_N + ".mp3");
+    var idx = audIdx(); delete idx[RECITER + ":" + SURAH_N]; delete idx[SURAH_N]; audIdxSave(idx);
+    audState = "none"; audSize = 0;
+    document.getElementById("aud").src = AUD_CDN;
+    audCheck(); return;
+  }
+  if (audState === "busy") return;
+  audState = "busy"; audUI();
+  try {
+    var resp = await fetch(AUD_CDN);
+    if (!resp.ok) throw new Error("http " + resp.status);
+    var total = parseInt(resp.headers.get("content-length") || "0", 10);
+    var reader = resp.body.getReader();
+    var chunks = [], got = 0;
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      chunks.push(r.value); got += r.value.length;
+      if (total > 0) {
+        document.getElementById("audBar").style.width = Math.round(got/total*100) + "%";
+        document.getElementById("audStatus").textContent = "جاري التحميل... " + Math.round(got/total*100) + "% من " + fmtMB(total);
+      }
+    }
+    var blob = new Blob(chunks, {type: "audio/mpeg"});
+    var c2 = await caches.open(AUD_CACHE);
+    await c2.put(AUD_KEY, new Response(blob, {headers: {"Content-Type": "audio/mpeg"}}));
+    statPing({ev:'surah'});
+    var idx2 = audIdx(); idx2[RECITER + ":" + SURAH_N] = blob.size; audIdxSave(idx2);
+    audSize = blob.size; audState = "downloaded";
+    document.getElementById("aud").src = AUD_KEY;
+  } catch(e) {
+    audState = "none";
+    document.getElementById("audStatus").textContent = "التحميل ما تمش — تأكد من الإنترنت وحاول تاني";
+  }
+  audUI();
+}
+audCheck();
+</script>
+
+<script>
+var DEEN_VERSION = 15;
+try { if (localStorage.getItem('deen_night') === '1') document.body.classList.add('night'); } catch(e){}
+function nightToggle(){ var on = document.body.classList.toggle('night'); try { localStorage.setItem('deen_night', on ? '1' : '0'); } catch(e){} }
+function statPing(o){ try { if (navigator.onLine) navigator.sendBeacon('/stats/ping', new Blob([JSON.stringify(o)], {type:'application/json'})); } catch(e){} }
+statPing({p: location.pathname + location.search});
+window.addEventListener('appinstalled', function(){ statPing({ev:'install'}); });
+try { if (window.matchMedia('(display-mode: standalone)').matches && !localStorage.getItem('deen_installed')) { localStorage.setItem('deen_installed','1'); statPing({ev:'install'}); } } catch(e){}
+async function doUpdate(btn){
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ بيحدّث..."; }
+  try {
+    var reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) { location.reload(); return; }
+    navigator.serviceWorker.addEventListener("controllerchange", function(){ location.reload(); });
+    await reg.update();
+    if (btn) setTimeout(function(){ btn.disabled = false; btn.textContent = "حدّث الآن"; }, 5000);
+  } catch(e) { if (btn) { btn.disabled = false; btn.textContent = "حدّث الآن"; } }
+}
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  // check for a newer version whenever we open online
+  fetch('/version.json', {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.v > DEEN_VERSION) {
+      var b = document.getElementById('updBar');
+      if (b) b.style.display = 'block';
+    }
+  }).catch(function(){});
+})();
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+(function(){
+  var rf = 1;
+  try { rf = parseFloat(localStorage.getItem('deen_rf')) || 1; } catch(e) {}
+  function apply(){ document.documentElement.style.setProperty('--rf', rf); }
+  window.deenFont = function(d){
+    rf = Math.min(1.8, Math.max(0.7, Math.round((rf + d) * 10) / 10));
+    try { localStorage.setItem('deen_rf', rf); } catch(e) {}
+    apply();
+  };
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#0b1512"/>
+<circle cx="256" cy="230" r="150" fill="none" stroke="#d4af6a" stroke-width="14"/>
+<path d="M256 96 A134 134 0 1 0 256 364 A107 134 0 1 1 256 96 Z" fill="#d4af6a"/>
+<path d="M330 150 l12 30 30 12 -30 12 -12 30 -12 -30 -30 -12 30 -12 Z" fill="#e8c987"/>
+<text x="256" y="445" font-size="52" text-anchor="middle" fill="#e8c987" font-family="serif">ديني</text>
+</svg>

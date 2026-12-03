@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1512">
+<title>تفسير الأحلام | ديني</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕌</text></svg>">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+
+
+
+
+
+
+
+
+:root{
+  --bg:#0b1512; --bg2:#0f1d18; --card:#122419; --card2:#173022;
+  --gold:#d4af6a; --gold2:#e8c987; --green:#2e8b6a; --green2:#3ba37d;
+  --text:#e9f2ec; --muted:#9db8a8; --border:#234534;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 600px at 50% -10%,#16352a 0%,var(--bg) 55%);color:var(--text);
+  font-family:'Tajawal',sans-serif;min-height:100vh;padding-bottom:40px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{text-align:center;padding:34px 0 10px}
+.site-head .moon{font-size:34px;filter:drop-shadow(0 0 18px rgba(212,175,106,.45))}
+.site-head h1{font-family:'Amiri',serif;font-size:34px;font-weight:700;color:var(--gold2);
+  letter-spacing:.5px;margin-top:4px}
+.site-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.ornament{display:flex;align-items:center;gap:12px;margin:18px auto;max-width:340px}
+.ornament .line{flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold),transparent)}
+.ornament .star{color:var(--gold);font-size:14px}
+/* top bar for inner pages */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,21,18,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);padding:12px 0;margin-bottom:18px}
+.topbar .wrap{display:flex;align-items:center;gap:12px}
+.topbar .back{width:36px;height:36px;border-radius:12px;background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold)}
+.topbar h2{font-family:'Amiri',serif;font-size:20px;color:var(--gold2);font-weight:700;flex:1;text-align:center}
+.topbar .spacer{width:36px}
+/* cards grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 0}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:22px;padding:24px 14px;text-align:center;position:relative;overflow:hidden;
+  transition:transform .15s ease, border-color .2s}
+.card:active{transform:scale(.97)}
+.card::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(200px 90px at 50% -20%,rgba(212,175,106,.14),transparent);pointer-events:none}
+.card .ic{font-size:30px;margin-bottom:10px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.card h3{font-size:17px;font-weight:700;color:var(--text)}
+.card p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+/* list rows */
+.list{display:flex;flex-direction:column;gap:10px;padding:6px 0 20px}
+.row{display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--border);border-radius:16px;padding:13px 14px;transition:border-color .2s}
+.row:active{border-color:var(--gold)}
+.num{min-width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-weight:700;font-size:15px;
+  background:radial-gradient(circle,#1b3527 62%,transparent 63%);border:1px solid var(--border);border-radius:50%}
+.row .meta{flex:1;min-width:0}
+.row .meta b{display:block;font-family:'Amiri',serif;font-size:19px;color:var(--text)}
+.row .meta span{font-size:12px;color:var(--muted)}
+.row .tag{font-size:11px;color:var(--gold);background:rgba(212,175,106,.1);border:1px solid rgba(212,175,106,.25);
+  padding:3px 9px;border-radius:20px;white-space:nowrap}
+/* search */
+.search{position:relative;margin:4px 0 16px}
+.search input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:13px 44px 13px 14px;color:var(--text);font-size:15px;font-family:'Tajawal',sans-serif;outline:none}
+.search input:focus{border-color:var(--gold)}
+.search input::placeholder{color:var(--muted)}
+.search .ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+/* quran page */
+.bismillah{text-align:center;font-family:'Scheherazade New',serif;font-size:27px;color:var(--gold2);
+  padding:20px 0 8px}
+.surah-head{text-align:center;padding:8px 0 4px}
+.surah-head .sname{font-family:'Amiri',serif;font-size:26px;color:var(--gold2)}
+.surah-head .sinfo{font-size:12.5px;color:var(--muted);margin-top:4px}
+.quran-text{font-family:'Scheherazade New',serif;font-size:calc(24px * var(--rf,1));line-height:2.15;text-align:justify;
+  background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:20px;padding:22px 18px;margin-top:12px}
+.aya{color:var(--text)}
+.aya-num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;
+  margin:0 4px;font-size:14px;color:var(--gold);border:1px solid rgba(212,175,106,.45);border-radius:50%;
+  font-family:'Tajawal',sans-serif;vertical-align:middle;line-height:1}
+.pagenav{display:flex;gap:10px;margin-top:18px}
+.pagenav a{flex:1;text-align:center;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:12px;font-size:14px;color:var(--gold2)}
+.pagenav a.dis{opacity:.35;pointer-events:none}
+.audio-bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:12px 14px;margin-top:12px}
+.audio-bar audio{width:100%;height:38px}
+.audio-bar .who{font-size:12px;color:var(--muted);white-space:nowrap}
+/* hadith */
+.hcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:18px;margin-bottom:12px}
+.hcard h4{font-family:'Amiri',serif;font-size:18px;color:var(--gold2);margin-bottom:10px;
+  display:flex;align-items:center;gap:10px}
+.hcard h4 .num{min-width:32px;height:32px;flex-basis:32px;font-size:13px}
+.hcard p{font-family:'Amiri',serif;font-size:calc(17.5px * var(--rf,1));line-height:1.95;color:var(--text);text-align:justify}
+/* prayer */
+.times{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.time-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);
+  border:1px solid var(--border);border-radius:16px;padding:15px 18px}
+.time-row .pname{font-size:16px;font-weight:700}
+.time-row .ptime{font-size:16px;color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}
+.time-row.next{background:linear-gradient(160deg,#1d4030,#173022);border-color:var(--green2);
+  box-shadow:0 0 24px rgba(46,139,106,.18)}
+.time-row.next .pname::after{content:" · الصلاة القادمة";font-size:11px;color:var(--green2);font-weight:400}
+.hijri{text-align:center;color:var(--muted);font-size:13.5px;margin-top:10px}
+.hijri b{color:var(--gold2)}
+.city-form{display:flex;gap:8px;margin-top:6px}
+.city-form input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:11px 14px;color:var(--text);font-size:14px;font-family:'Tajawal',sans-serif;outline:none}
+.city-form input:focus{border-color:var(--gold)}
+.btn{background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;border:none;border-radius:12px;
+  padding:11px 18px;font-size:14px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer}
+/* adhkar */
+.tabs{display:flex;gap:8px;margin:6px 0 16px;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:5px}
+.tabs a{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:14px;color:var(--muted);font-weight:500}
+.tabs a.on{background:linear-gradient(160deg,#1d4030,#173022);color:var(--gold2);border:1px solid var(--green2)}
+.dhikr{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:18px;margin-bottom:12px;position:relative}
+.dhikr p{font-family:'Amiri',serif;font-size:calc(18px * var(--rf,1));line-height:2;text-align:justify;color:var(--text)}
+.dhikr .count{position:absolute;top:12px;left:12px;font-size:11.5px;color:var(--gold);
+  background:rgba(212,175,106,.1);border:1px solid rgba(212,175,106,.3);padding:3px 10px;border-radius:20px}
+.dhikr .fadl{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7;font-family:'Tajawal',sans-serif}
+/* tasbih */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:9px 16px;
+  font-size:14px;color:var(--muted);cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .15s}
+.pill.on{background:linear-gradient(160deg,#1d4030,#173022);color:var(--gold2);border-color:var(--green2)}
+.tasbih-stage{text-align:center;margin-top:6px}
+.dhikr-display{font-family:'Amiri',serif;font-size:30px;color:var(--gold2);min-height:48px;
+  margin:10px 0 2px;line-height:1.6}
+.tap-circle{width:250px;height:250px;border-radius:50%;margin:18px auto;cursor:pointer;user-select:none;
+  background:radial-gradient(circle at 35% 30%,#1e4432,#122419 70%);border:2px solid var(--green);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 0 60px rgba(46,139,106,.25),inset 0 0 40px rgba(0,0,0,.35);transition:transform .08s}
+.tap-circle:active{transform:scale(.96)}
+.tap-circle .cnt{font-size:72px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.1}
+.tap-circle .of{font-size:14px;color:var(--muted);margin-top:4px}
+.tap-circle .hint{font-size:12px;color:var(--green2);margin-top:10px}
+.tasbih-actions{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.tasbih-actions .btn.ghost{background:var(--card);color:var(--gold2);border:1px solid var(--border)}
+.progress-line{height:6px;background:var(--card);border-radius:6px;overflow:hidden;margin:16px auto 0;max-width:340px}
+.progress-line i{display:block;height:100%;width:0%;background:linear-gradient(to left,var(--gold),var(--green2));transition:width .2s}
+.done-msg{display:none;margin:16px auto 0;max-width:340px;background:linear-gradient(160deg,#1d4030,#173022);
+  border:1px solid var(--green2);border-radius:16px;padding:16px;color:var(--text);font-size:15px;line-height:1.8}
+.custom-row{display:none;gap:8px;margin-bottom:14px}
+.custom-row input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;color:var(--text);font-size:14px;font-family:'Tajawal',sans-serif;outline:none}
+.custom-row input:focus{border-color:var(--gold)}
+/* offline prep */
+.prep{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.prep .ptxt{font-size:13.5px;color:var(--muted);line-height:1.7}
+.prep .ptxt b{color:var(--gold2)}
+.prep .prow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.prep .pbtn{background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;border:none;
+  border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;
+  font-family:'Tajawal',sans-serif;white-space:nowrap}
+.prep .pbtn:disabled{opacity:.5;cursor:default}
+.prep .ptrack{flex:1;height:6px;background:#0d1b16;border-radius:6px;overflow:hidden}
+.prep .ptrack i{display:block;height:100%;width:0%;background:linear-gradient(to left,var(--gold),var(--green2));transition:width .2s}
+.prep.ready{border-color:var(--green2)}
+.prep.ready .ptxt{color:var(--green2)}
+/* font controls */
+.font-ctrl{position:fixed;bottom:18px;left:14px;z-index:50;display:flex;gap:6px;
+  background:rgba(11,21,18,.92);border:1px solid var(--border);border-radius:22px;padding:5px;
+  backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.font-ctrl button{width:40px;height:36px;border-radius:16px;border:1px solid var(--border);
+  background:var(--card);color:var(--gold2);font-size:15px;font-weight:800;cursor:pointer;
+  font-family:'Tajawal',sans-serif}
+.font-ctrl button:active{background:var(--green);color:#fff}
+/* footer / misc */
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;padding-top:18px;
+  border-top:1px solid var(--border)}
+.foot b{color:var(--gold)}
+.dedic{font-family:'Amiri',serif;font-size:13.5px;color:var(--gold);opacity:.8;margin-top:7px;line-height:1.7}
+.err{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;
+  text-align:center;color:var(--muted);font-size:14.5px;line-height:1.8;margin-top:14px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}.card h3{font-size:15px}}
+/* adhan + notifications */
+.adh-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:16px;margin-top:14px}
+.adh-title{font-size:15.5px;font-weight:800;color:var(--gold2);margin-bottom:10px}
+.adh-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adh-row select{flex:1;min-width:140px;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:10px 12px;color:var(--text);font-size:14px;font-family:'Tajawal',sans-serif;outline:none}
+.adh-play{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;flex:0 0 46px;
+  background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;font-size:18px}
+.adh-pills{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.adh-pills .pill.on{background:linear-gradient(160deg,#1d4030,#173022);color:var(--gold2);border-color:var(--green2)}
+.adh-banner{display:none;background:linear-gradient(160deg,#1d4030,#173022);border:1px solid var(--green2);
+  border-radius:16px;padding:16px;margin-top:14px;text-align:center;font-size:16px;color:var(--text)}
+/* audio offline download */
+.aud-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.8}
+.aud-note b{color:var(--gold2)}
+.aud-dl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.aud-dl .pbtn{background:linear-gradient(160deg,var(--gold),#b8934f);color:#1a1305;border:none;
+  border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:'Tajawal',sans-serif;white-space:nowrap}
+.aud-dl .pbtn:disabled{opacity:.5;cursor:default}
+.aud-bar{flex:1;min-width:110px;height:6px;background:#0d1b16;border-radius:6px;overflow:hidden;display:none}
+.aud-bar i{display:block;height:100%;width:0%;background:linear-gradient(to left,var(--gold),var(--green2));transition:width .2s}
+.aud-status{font-size:12.5px;color:var(--green2);line-height:1.6}
+.tafsir{display:none;background:#0f2419;border-right:3px solid var(--green2,#2d6a4f);border-radius:8px;padding:8px 12px;margin:6px 0 12px;font-size:14px;line-height:1.9;color:#c9d8cd}
+body.night{filter:brightness(.82) saturate(.88)}
+.ayah-day{background:linear-gradient(160deg,#1d4030,#142b1e);border:1px solid #2d6a4f;border-radius:14px;padding:14px;margin:0 0 14px;text-align:center}
+.ayah-day .t{font-size:17px;line-height:2;color:#e8e0cf}
+.ayah-day .r{font-size:12px;color:#d4af6a;margin-top:6px}
+/* glass style */
+.dhikr .count{position:static !important;display:inline-block;margin:0 0 8px}
+body{background:radial-gradient(900px 520px at 85% -5%,rgba(59,163,125,.35),transparent 60%),radial-gradient(700px 500px at 5% 35%,rgba(212,175,106,.16),transparent 60%),linear-gradient(180deg,#0b1512,#081210) !important}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035)) !important;border:1px solid rgba(232,201,135,.22) !important;border-radius:24px !important;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 22px rgba(59,163,125,.06)}
+.card .ic{width:54px;height:54px;line-height:54px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(145deg,rgba(232,201,135,.28),rgba(46,139,106,.20));border:1px solid rgba(232,201,135,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.3);font-size:27px}
+.pbtn,.btn{border:0 !important;border-radius:16px !important;box-shadow:0 6px 18px rgba(212,175,106,.25),inset 0 1px 0 rgba(255,255,255,.45)}
+.pbtn{background:linear-gradient(145deg,rgba(232,201,135,.95),rgba(184,147,79,.92)) !important;padding:11px 20px !important}
+.ayah-day,.adh-card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03)) !important;border:1px solid rgba(232,201,135,.2) !important;border-radius:22px !important;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.moon{filter:drop-shadow(0 0 22px rgba(232,201,135,.6))}
+
+html,body{-webkit-tap-highlight-color:transparent}a,button,.card,.pbtn,.btn,.pill,select,input,label{touch-action:manipulation}a,button,.card,.pbtn,.btn,.pill{transition:transform .12s ease,filter .12s ease}.card:active,.pbtn:active,.btn:active,.pill:active,button:active{transform:scale(.96);filter:brightness(1.15)}
+</style>
+<link rel="stylesheet" href="/__fonts.css"><script src="/web.js"></script>
+<script src="/inject.js"></script>
+</head>
+<body>
+<div id="updBar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:linear-gradient(160deg,#1d4030,#173022);border-top:1px solid var(--green2);padding:12px 16px;text-align:center;box-shadow:0 -4px 20px rgba(0,0,0,.4)">
+  <span style="font-size:14px">🔄 فيه نسخة جديدة من ديني!</span>
+  <button class="pbtn" style="margin-right:12px" onclick="doUpdate(this)">حدّث الآن</button>
+</div>
+
+<div class="topbar"><div class="wrap"><a class="back" href="/">←</a><h2>تفسير الأحلام</h2><div class="spacer"></div></div></div>
+<div class="wrap">
+  <div class="aud-note">⚠️ التأويل اجتهاد وظن وليس يقينًا — الرؤيا الصالحة بشرى، وما يُكره فأضغاث أحلام. المعاني من تراث التعبير المنسوب لابن سيرين (ملكية عامة).</div>
+  <input id="dq" oninput="filtD()" placeholder="ابحث عن رمز... (ماء، ثعبان، سفر)" style="width:100%;box-sizing:border-box;background:#142b1e;color:#e8e0cf;border:1px solid #234a34;border-radius:10px;padding:10px 14px;font-family:inherit;font-size:15px;margin-bottom:12px">
+  <div class="list" id="dlist">
+    
+    <div class="row" data-name="ماء"><div class="meta"><b>ماء</b><span>الحياة والرزق؛ صافيه طيب وعكره هم</span></div></div>
+    
+    <div class="row" data-name="ماء صافٍ"><div class="meta"><b>ماء صافٍ</b><span>رزق هنيء وصفاء بال</span></div></div>
+    
+    <div class="row" data-name="ماء عكر"><div class="meta"><b>ماء عكر</b><span>هم وضيق أو ذنب يحتاج توبة</span></div></div>
+    
+    <div class="row" data-name="بحر"><div class="meta"><b>بحر</b><span>سلطان أو أمر عظيم؛ هادئه خير ومضطربه فتنة</span></div></div>
+    
+    <div class="row" data-name="نهر"><div class="meta"><b>نهر</b><span>رزق جارٍ وحياة مستقرة</span></div></div>
+    
+    <div class="row" data-name="مطر"><div class="meta"><b>مطر</b><span>رحمة ورزق إن كان بلا ضرر</span></div></div>
+    
+    <div class="row" data-name="ثلج"><div class="meta"><b>ثلج</b><span>سكون وبركة، وقد يدل على تأجيل أمر</span></div></div>
+    
+    <div class="row" data-name="نار"><div class="meta"><b>نار</b><span>سلطة أو تحذير؛ نفعها هداية وضررها فتنة</span></div></div>
+    
+    <div class="row" data-name="ضوء"><div class="meta"><b>ضوء</b><span>هداية وعلم وفرج</span></div></div>
+    
+    <div class="row" data-name="ظلام"><div class="meta"><b>ظلام</b><span>حيرة أو بُعد عن الطريق، ويحتاج استغفار</span></div></div>
+    
+    <div class="row" data-name="قمر"><div class="meta"><b>قمر</b><span>إمام أو شخص نبيل أو خبر قريب</span></div></div>
+    
+    <div class="row" data-name="قمر مكتمل"><div class="meta"><b>قمر مكتمل</b><span>تمام أمر وفرحة</span></div></div>
+    
+    <div class="row" data-name="شمس"><div class="meta"><b>شمس</b><span>أب أو سلطان أو نور هداية</span></div></div>
+    
+    <div class="row" data-name="نجوم"><div class="meta"><b>نجوم</b><span>علماء أو أخبار سارة</span></div></div>
+    
+    <div class="row" data-name="سماء صافية"><div class="meta"><b>سماء صافية</b><span>طمأنينة وقبول</span></div></div>
+    
+    <div class="row" data-name="بيت"><div class="meta"><b>بيت</b><span>النفس والجسد والحياة؛ جديده تغيّر حسن</span></div></div>
+    
+    <div class="row" data-name="بيت جديد"><div class="meta"><b>بيت جديد</b><span>مرحلة جديدة أو زواج</span></div></div>
+    
+    <div class="row" data-name="باب"><div class="meta"><b>باب</b><span>فرصة؛ مفتوحه تيسير ومغلقه تعطّل</span></div></div>
+    
+    <div class="row" data-name="مفتاح"><div class="meta"><b>مفتاح</b><span>حل لمشكلة أو علم نافع</span></div></div>
+    
+    <div class="row" data-name="بئر"><div class="meta"><b>بئر</b><span>مال مدّخر أو سر</span></div></div>
+    
+    <div class="row" data-name="حديقة"><div class="meta"><b>حديقة</b><span>أعمال صالحة وراحة بال</span></div></div>
+    
+    <div class="row" data-name="شجرة"><div class="meta"><b>شجرة</b><span>الإنسان وعمره؛ مثمرها عمر مبارك</span></div></div>
+    
+    <div class="row" data-name="شجرة مثمرة"><div class="meta"><b>شجرة مثمرة</b><span>رزق وولد صالح</span></div></div>
+    
+    <div class="row" data-name="زيتون"><div class="meta"><b>زيتون</b><span>بركة ومال حلال</span></div></div>
+    
+    <div class="row" data-name="عنب"><div class="meta"><b>عنب</b><span>رزق وفرح</span></div></div>
+    
+    <div class="row" data-name="تمر"><div class="meta"><b>تمر</b><span>رزق حلال وبركة في الوقت</span></div></div>
+    
+    <div class="row" data-name="تين"><div class="meta"><b>تين</b><span>مال وصحة</span></div></div>
+    
+    <div class="row" data-name="رمان"><div class="meta"><b>رمان</b><span>مال مجموع أو ذرية</span></div></div>
+    
+    <div class="row" data-name="تفاح"><div class="meta"><b>تفاح</b><span>أماني صادقة</span></div></div>
+    
+    <div class="row" data-name="خبز"><div class="meta"><b>خبز</b><span>رزق وعيش؛ طازجه عيشة هنية</span></div></div>
+    
+    <div class="row" data-name="عسل"><div class="meta"><b>عسل</b><span>شفاء ومال حلال وكلام طيب</span></div></div>
+    
+    <div class="row" data-name="لبن"><div class="meta"><b>لبن</b><span>فطرة سليمة ورزق طيب</span></div></div>
+    
+    <div class="row" data-name="لحم"><div class="meta"><b>لحم</b><span>مال أو كلام؛ نيئه غيبة ومطبوخه رزق</span></div></div>
+    
+    <div class="row" data-name="سمك"><div class="meta"><b>سمك</b><span>رزق واسع وخبر سار</span></div></div>
+    
+    <div class="row" data-name="سمكة كبيرة"><div class="meta"><b>سمكة كبيرة</b><span>خبر كبير أو غنيمة</span></div></div>
+    
+    <div class="row" data-name="طعام كثير"><div class="meta"><b>طعام كثير</b><span>سعة ورزق قادم</span></div></div>
+    
+    <div class="row" data-name="عصير"><div class="meta"><b>عصير</b><span>فرح وراحة</span></div></div>
+    
+    <div class="row" data-name="شاي"><div class="meta"><b>شاي</b><span>مودة ومجالسة طيبة</span></div></div>
+    
+    <div class="row" data-name="قهوة"><div class="meta"><b>قهوة</b><span>صداقة ومجلس</span></div></div>
+    
+    <div class="row" data-name="ثوب جديد"><div class="meta"><b>ثوب جديد</b><span>حال جديدة وستر وكرامة</span></div></div>
+    
+    <div class="row" data-name="ثوب أبيض"><div class="meta"><b>ثوب أبيض</b><span>دين وصلاح وطهارة</span></div></div>
+    
+    <div class="row" data-name="ثوب أسود"><div class="meta"><b>ثوب أسود</b><span>هيبة أو هم حسب الرائي</span></div></div>
+    
+    <div class="row" data-name="ثوب ممزق"><div class="meta"><b>ثوب ممزق</b><span>ضيق أو كشف سر</span></div></div>
+    
+    <div class="row" data-name="غسل الثياب"><div class="meta"><b>غسل الثياب</b><span>توبة وتنقية من الذنوب</span></div></div>
+    
+    <div class="row" data-name="حذاء"><div class="meta"><b>حذاء</b><span>سعي وزواج؛ جديده خطوة جديدة</span></div></div>
+    
+    <div class="row" data-name="خاتم"><div class="meta"><b>خاتم</b><span>عهد أو ملك؛ ذهبته للرجل قد تُكره</span></div></div>
+    
+    <div class="row" data-name="ساعة"><div class="meta"><b>ساعة</b><span>تنظيم الوقت وتذكير بأمر</span></div></div>
+    
+    <div class="row" data-name="مرآة"><div class="meta"><b>مرآة</b><span>نظر في النفس أو زوجة</span></div></div>
+    
+    <div class="row" data-name="ذهب"><div class="meta"><b>ذهب</b><span>للنساء زينة وفرح، وللرجال قد يدل على هم</span></div></div>
+    
+    <div class="row" data-name="فضة"><div class="meta"><b>فضة</b><span>مال حلال وكلام طيب</span></div></div>
+    
+    <div class="row" data-name="مال"><div class="meta"><b>مال</b><span>احتياج أو رزق حسب حاله</span></div></div>
+    
+    <div class="row" data-name="نقود ورقية"><div class="meta"><b>نقود ورقية</b><span>رزق قريب أو أمانة</span></div></div>
+    
+    <div class="row" data-name="كنز"><div class="meta"><b>كنز</b><span>علم أو خير مخبأ</span></div></div>
+    
+    <div class="row" data-name="صدقة"><div class="meta"><b>صدقة</b><span>بركة في المال ودفع بلاء</span></div></div>
+    
+    <div class="row" data-name="بكاء"><div class="meta"><b>بكاء</b><span>فرج قريب إن كان بلا صراخ</span></div></div>
+    
+    <div class="row" data-name="ضحك"><div class="meta"><b>ضحك</b><span>فرح إن كان خفيفًا، وكثرته قد تدل على هم</span></div></div>
+    
+    <div class="row" data-name="خوف"><div class="meta"><b>خوف</b><span>أمان بإذن الله؛ من خاف في المنام أمن في اليقظة</span></div></div>
+    
+    <div class="row" data-name="فرح"><div class="meta"><b>فرح</b><span>بشرى بحسب حال الرائي</span></div></div>
+    
+    <div class="row" data-name="زواج"><div class="meta"><b>زواج</b><span>خير وولاية وتغيّر حال</span></div></div>
+    
+    <div class="row" data-name="عرس"><div class="meta"><b>عرس</b><span>فرح أو مسؤولية جديدة</span></div></div>
+    
+    <div class="row" data-name="حمل"><div class="meta"><b>حمل</b><span>هم أو رزق حسب الرائي؛ للمتزوجة بشرى غالبًا</span></div></div>
+    
+    <div class="row" data-name="ولادة"><div class="meta"><b>ولادة</b><span>فرج وخروج من ضيق</span></div></div>
+    
+    <div class="row" data-name="طفل"><div class="meta"><b>طفل</b><span>بشرى أو مسؤولية صغيرة</span></div></div>
+    
+    <div class="row" data-name="موت"><div class="meta"><b>موت</b><span>توبة أو تغيير كبير، وليس موتًا حقيقيًا غالبًا</span></div></div>
+    
+    <div class="row" data-name="ميت يعطي شيئًا"><div class="meta"><b>ميت يعطي شيئًا</b><span>خير ورزق من حيث لا يحتسب</span></div></div>
+    
+    <div class="row" data-name="قبر"><div class="meta"><b>قبر</b><span>تذكير بالآخرة أو حبس هم</span></div></div>
+    
+    <div class="row" data-name="جنازة"><div class="meta"><b>جنازة</b><span>توديع مرحلة وهموم</span></div></div>
+    
+    <div class="row" data-name="قبرة/عصفور"><div class="meta"><b>قبرة/عصفور</b><span>رزق وبشرى</span></div></div>
+    
+    <div class="row" data-name="عصفور يطير"><div class="meta"><b>عصفور يطير</b><span>خبر قادم</span></div></div>
+    
+    <div class="row" data-name="حمامة"><div class="meta"><b>حمامة</b><span>سلام وأمان</span></div></div>
+    
+    <div class="row" data-name="صقر"><div class="meta"><b>صقر</b><span>عز وقوة</span></div></div>
+    
+    <div class="row" data-name="أسد"><div class="meta"><b>أسد</b><span>رجل قوي أو عدو حسب موقفه</span></div></div>
+    
+    <div class="row" data-name="قطة"><div class="meta"><b>قطة</b><span>صاحب أو خائن حسب فعلها</span></div></div>
+    
+    <div class="row" data-name="كلب"><div class="meta"><b>كلب</b><span>عدو ضعيف أو صديق وفيّ حسب الموقف</span></div></div>
+    
+    <div class="row" data-name="ثعبان"><div class="meta"><b>ثعبان</b><span>عدو أو مال حسب موقفه؛ قتله نصر</span></div></div>
+    
+    <div class="row" data-name="عقرب"><div class="meta"><b>عقرب</b><span>عدو من الأقارب أو هم</span></div></div>
+    
+    <div class="row" data-name="فرس"><div class="meta"><b>فرس</b><span>عز وجاه وسفر ميسر</span></div></div>
+    
+    <div class="row" data-name="ركوب حصان"><div class="meta"><b>ركوب حصان</b><span>شرف وتحقق أمنية</span></div></div>
+    
+    <div class="row" data-name="بقرة"><div class="meta"><b>بقرة</b><span>سنة مخصبة ورزق</span></div></div>
+    
+    <div class="row" data-name="غنم"><div class="meta"><b>غنم</b><span>غنيمة ورزق</span></div></div>
+    
+    <div class="row" data-name="جمل"><div class="meta"><b>جمل</b><span>صبر وسفر</span></div></div>
+    
+    <div class="row" data-name="فيل"><div class="meta"><b>فيل</b><span>أمر عظيم أو رجل كبير</span></div></div>
+    
+    <div class="row" data-name="طيران"><div class="meta"><b>طيران</b><span>تغيير وسفر أو تحرر من هم</span></div></div>
+    
+    <div class="row" data-name="سقوط"><div class="meta"><b>سقوط</b><span>خوف من فشل أو فقدان مكانة، ويحتاج ثبات</span></div></div>
+    
+    <div class="row" data-name="طيران فوق ماء"><div class="meta"><b>طيران فوق ماء</b><span>نجاة من هم</span></div></div>
+    
+    <div class="row" data-name="سفر"><div class="meta"><b>سفر</b><span>انتقال حال وتغيّر قريب</span></div></div>
+    
+    <div class="row" data-name="سيارة"><div class="meta"><b>سيارة</b><span>حركة الحياة؛ تعطلها تعطّل أمر</span></div></div>
+    
+    <div class="row" data-name="سيارة جديدة"><div class="meta"><b>سيارة جديدة</b><span>مشروع أو حال جديدة</span></div></div>
+    
+    <div class="row" data-name="قطار"><div class="meta"><b>قطار</b><span>طريق ميسر والتزام</span></div></div>
+    
+    <div class="row" data-name="سفينة"><div class="meta"><b>سفينة</b><span>نجاة وفرج بعد صبر</span></div></div>
+    
+    <div class="row" data-name="طائرة"><div class="meta"><b>طائرة</b><span>سرعة تحقق أمر أو سفر</span></div></div>
+    
+    <div class="row" data-name="بكاء الميت"><div class="meta"><b>بكاء الميت</b><span>يحتاج دعاء وصدقة</span></div></div>
+    
+    <div class="row" data-name="ميت يبتسم"><div class="meta"><b>ميت يبتسم</b><span>حسن حاله بإذن الله</span></div></div>
+    
+    <div class="row" data-name="قراءة قرآن"><div class="meta"><b>قراءة قرآن</b><span>هداية وبركة وقضاء حاجة</span></div></div>
+    
+    <div class="row" data-name="مسجد"><div class="meta"><b>مسجد</b><span>دين وأمن وقضاء حاجة</span></div></div>
+    
+    <div class="row" data-name="صلاه"><div class="meta"><b>صلاه</b><span>قضاء دين وفرج</span></div></div>
+    
+    <div class="row" data-name="أذان"><div class="meta"><b>أذان</b><span>دعوة لخير أو حج لمن أهّل</span></div></div>
+    
+    <div class="row" data-name="كعبة"><div class="meta"><b>كعبة</b><span>قبلة الأمور وتحقق أمنية دينية</span></div></div>
+    
+    <div class="row" data-name="مصحف"><div class="meta"><b>مصحف</b><span>عهد وأمانة وهداية</span></div></div>
+    
+    <div class="row" data-name="سجادة"><div class="meta"><b>سجادة</b><span>طمأنينة وثبات على الدين</span></div></div>
+    
+    <div class="row" data-name="مسبحة"><div class="meta"><b>مسبحة</b><span>ذكر وقرب من الله</span></div></div>
+    
+    <div class="row" data-name="دم"><div class="meta"><b>دم</b><span>ذنب أو مال حرام يحتاج تطهير</span></div></div>
+    
+    <div class="row" data-name="جرح"><div class="meta"><b>جرح</b><span>مال يُنفق أو ألم يتعافى</span></div></div>
+    
+    <div class="row" data-name="مرض"><div class="meta"><b>مرض</b><span>فتور في دين أو جسم، وشفاؤه توبة</span></div></div>
+    
+    <div class="row" data-name="شفاء"><div class="meta"><b>شفاء</b><span>فرج وتوبة مقبولة</span></div></div>
+    
+    <div class="row" data-name="دواء"><div class="meta"><b>دواء</b><span>هداية وعلاج هموم</span></div></div>
+    
+    <div class="row" data-name="طبيب"><div class="meta"><b>طبيب</b><span>عالم أو ناصح</span></div></div>
+    
+    <div class="row" data-name="مدرسة"><div class="meta"><b>مدرسة</b><span>علم وتربية أو درس في الحياة</span></div></div>
+    
+    <div class="row" data-name="معلم"><div class="meta"><b>معلم</b><span>هداية أو رجل صالح</span></div></div>
+    
+    <div class="row" data-name="كتاب"><div class="meta"><b>كتاب</b><span>علم أو خبر</span></div></div>
+    
+    <div class="row" data-name="قلم"><div class="meta"><b>قلم</b><span>علم وعهد</span></div></div>
+    
+    <div class="row" data-name="امتحان"><div class="meta"><b>امتحان</b><span>ابتلاء ومراجعة النفس</span></div></div>
+    
+    <div class="row" data-name="نجاح"><div class="meta"><b>نجاح</b><span>تحقق أمل قريب</span></div></div>
+    
+    <div class="row" data-name="رسوب"><div class="meta"><b>رسوب</b><span>تأخير لا رفض، ويحتاج صبر</span></div></div>
+    
+    <div class="row" data-name="غريق"><div class="meta"><b>غريق</b><span>فتنة أو هم ثقيل، ونجاته فرج</span></div></div>
+    
+    <div class="row" data-name="سباحة"><div class="meta"><b>سباحة</b><span>مجاهدة ونجاح بعد تعب</span></div></div>
+    
+    <div class="row" data-name="مشي"><div class="meta"><b>مشي</b><span>سعي حلال وثبات</span></div></div>
+    
+    <div class="row" data-name="جري"><div class="meta"><b>جري</b><span>سعي سريع نحو أمر</span></div></div>
+    
+    <div class="row" data-name="تسلق جبل"><div class="meta"><b>تسلق جبل</b><span>طموح وتحقق هدف صعب</span></div></div>
+    
+    <div class="row" data-name="جبل"><div class="meta"><b>جبل</b><span>أمر عظيم أو رجل راسخ</span></div></div>
+    
+    <div class="row" data-name="صحراء"><div class="meta"><b>صحراء</b><span>وحدة أو تأخير رزق</span></div></div>
+    
+    <div class="row" data-name="وادي"><div class="meta"><b>وادي</b><span>رحلة أو حياة متغيرة</span></div></div>
+    
+    <div class="row" data-name="مقبرة"><div class="meta"><b>مقبرة</b><span>تذكرة بالآخرة</span></div></div>
+    
+    <div class="row" data-name="جنازة معروفة"><div class="meta"><b>جنازة معروفة</b><span>وداع مرحلة</span></div></div>
+    
+    <div class="row" data-name="قمرين"><div class="meta"><b>قمرين</b><span>أمران يجتمعان أو حيرة بين خيرين</span></div></div>
+    
+    <div class="row" data-name="نجمة تسقط"><div class="meta"><b>نجمة تسقط</b><span>خبر مهم</span></div></div>
+    
+    <div class="row" data-name="رعد"><div class="meta"><b>رعد</b><span>تخويف ثم رحمة</span></div></div>
+    
+    <div class="row" data-name="برق"><div class="meta"><b>برق</b><span>بشرى أو تخويف</span></div></div>
+    
+    <div class="row" data-name="غيم"><div class="meta"><b>غيم</b><span>رحمة ورزق قادم</span></div></div>
+    
+    <div class="row" data-name="زواج الميت"><div class="meta"><b>زواج الميت</b><span>راحته بإذن الله</span></div></div>
+    
+    <div class="row" data-name="ضياع"><div class="meta"><b>ضياع</b><span>حيرة تحتاج استخارة</span></div></div>
+    
+    <div class="row" data-name="عثور على شيء"><div class="meta"><b>عثور على شيء</b><span>رزق أو استرجاع حق</span></div></div>
+    
+    <div class="row" data-name="سرقة"><div class="meta"><b>سرقة</b><span>خوف من خسارة أو تحذير من محيط</span></div></div>
+    
+    <div class="row" data-name="هروب"><div class="meta"><b>هروب</b><span>نجاة أو تهرب من مسؤولية</span></div></div>
+    
+    <div class="row" data-name="مطاردة"><div class="meta"><b>مطاردة</b><span>ضغوط تلاحق الرائي</span></div></div>
+    
+    <div class="row" data-name="قتال"><div class="meta"><b>قتال</b><span>صراع داخلي أو خصومة</span></div></div>
+    
+    <div class="row" data-name="سلام مع خصم"><div class="meta"><b>سلام مع خصم</b><span>تصالح وراحة</span></div></div>
+    
+    <div class="row" data-name="أكل مع ميت"><div class="meta"><b>أكل مع ميت</b><span>عمر طويل وخير</span></div></div>
+    
+    <div class="row" data-name="هدية"><div class="meta"><b>هدية</b><span>مودة ومصالحة</span></div></div>
+    
+    <div class="row" data-name="ورد"><div class="meta"><b>ورد</b><span>فرح وكلام طيب</span></div></div>
+    
+    <div class="row" data-name="عطر"><div class="meta"><b>عطر</b><span>سمعة طيبة وثناء حسن</span></div></div>
+    
+    <div class="row" data-name="بخور"><div class="meta"><b>بخور</b><span>ذكر حسن ودعاء</span></div></div>
+    
+    <div class="row" data-name="مفتاح البيت"><div class="meta"><b>مفتاح البيت</b><span>تيسير سكن أو أمر</span></div></div>
+    
+  </div>
+  <div class="foot">صُنع بـ ❤️ بواسطة <b>hassan_ahmed</b>
+<div class="dedic">صدقة جارية على روح ستّي وسيّدي الله يرحمهم</div></div>
+</div>
+<script>
+function filtD(){
+  var q = document.getElementById('dq').value.trim();
+  document.querySelectorAll('#dlist .row').forEach(function(r){
+    r.style.display = r.dataset.name.indexOf(q) > -1 ? '' : 'none';
+  });
+}
+</script>
+
+<script>
+var DEEN_VERSION = 15;
+try { if (localStorage.getItem('deen_night') === '1') document.body.classList.add('night'); } catch(e){}
+function nightToggle(){ var on = document.body.classList.toggle('night'); try { localStorage.setItem('deen_night', on ? '1' : '0'); } catch(e){} }
+function statPing(o){ try { if (navigator.onLine) navigator.sendBeacon('/stats/ping', new Blob([JSON.stringify(o)], {type:'application/json'})); } catch(e){} }
+statPing({p: location.pathname + location.search});
+window.addEventListener('appinstalled', function(){ statPing({ev:'install'}); });
+try { if (window.matchMedia('(display-mode: standalone)').matches && !localStorage.getItem('deen_installed')) { localStorage.setItem('deen_installed','1'); statPing({ev:'install'}); } } catch(e){}
+async function doUpdate(btn){
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ بيحدّث..."; }
+  try {
+    var reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) { location.reload(); return; }
+    navigator.serviceWorker.addEventListener("controllerchange", function(){ location.reload(); });
+    await reg.update();
+    if (btn) setTimeout(function(){ btn.disabled = false; btn.textContent = "حدّث الآن"; }, 5000);
+  } catch(e) { if (btn) { btn.disabled = false; btn.textContent = "حدّث الآن"; } }
+}
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  // check for a newer version whenever we open online
+  fetch('/version.json', {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.v > DEEN_VERSION) {
+      var b = document.getElementById('updBar');
+      if (b) b.style.display = 'block';
+    }
+  }).catch(function(){});
+})();
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+(function(){
+  var rf = 1;
+  try { rf = parseFloat(localStorage.getItem('deen_rf')) || 1; } catch(e) {}
+  function apply(){ document.documentElement.style.setProperty('--rf', rf); }
+  window.deenFont = function(d){
+    rf = Math.min(1.8, Math.max(0.7, Math.round((rf + d) * 10) / 10));
+    try { localStorage.setItem('deen_rf', rf); } catch(e) {}
+    apply();
+  };
+  apply();
+})();
+</script>
+</body>
+</html>
