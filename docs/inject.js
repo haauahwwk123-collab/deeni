@@ -45,6 +45,60 @@
         (window.__WEBSHIM ? ' — تنبيهات الخلفية بتشتغل في تطبيق الأندرويد بس.' : '');
       };
       if (document.getElementById('notifBtn')) window.notifUI();
+      // ---- install counter (once per device) + hidden stats page ----
+      window.__CNT = { hit: 'https://abacus.jasoncameron.dev/hit/deeni/installs', get: 'https://abacus.jasoncameron.dev/get/deeni/installs' };
+      try {
+        var iid = localStorage.getItem('dn_install_id');
+        if (!iid) {
+          try { iid = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : ('d' + Date.now() + Math.floor(Math.random() * 1e9)); } catch (e) { iid = 'd' + Date.now(); }
+          localStorage.setItem('dn_install_id', iid);
+        }
+        if (!localStorage.getItem('dn_install_sent') && navigator.onLine !== false) {
+          localStorage.setItem('dn_install_sent', '1');
+          try { fetch(window.__CNT.hit + '?d=' + encodeURIComponent(iid), { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+        }
+      } catch (e) {}
+      window.__stats = function () {
+        var o = document.createElement('div');
+        o.id = 'dnStatsOv';
+        o.style.cssText = 'position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:22px;direction:rtl';
+        var b = document.createElement('div');
+        b.style.cssText = 'width:100%;max-width:360px;background:linear-gradient(145deg,#17352a,#0e1d17);border:1px solid rgba(232,201,135,.35);border-radius:24px;padding:22px 20px;color:#e9f2ec;font-family:inherit;box-shadow:0 20px 50px rgba(0,0,0,.6)';
+        var code = 0; try { code = window.DeeniNative.versionCode(); } catch (e) {}
+        b.innerHTML = '<div style="font-size:19px;font-weight:700;color:#e8c987;margin-bottom:14px;text-align:center">📊 إحصائيات ديني</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(232,201,135,.18)"><span style="font-size:14.5px">عدد التثبيتات (أجهزة فريدة)</span><b id="dnStatN" style="font-size:20px;color:#e8c987">…</b></div>' +
+          '<div style="display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(232,201,135,.18)"><span style="font-size:14px;color:#cfe3d8">إصدار التطبيق</span><span style="font-size:14px;color:#cfe3d8">' + code + '</span></div>' +
+          '<div id="dnStatMsg" style="font-size:12.5px;color:#9fb3a8;text-align:center;margin:10px 0 0"></div>' +
+          '<button id="dnStatR" style="width:100%;padding:12px;border:0;border-radius:16px;background:linear-gradient(145deg,#e8c987,#b8934f);color:#1a1305;font-family:inherit;font-size:15px;font-weight:700;margin-top:14px">تحديث</button>' +
+          '<button id="dnStatC" style="width:100%;padding:10px;border:1px solid rgba(232,201,135,.3);border-radius:16px;background:transparent;color:#cfe3d8;font-family:inherit;font-size:14px;margin-top:8px">إغلاق</button>';
+        o.appendChild(b); document.body.appendChild(o);
+        var num = document.getElementById('dnStatN'), msg = document.getElementById('dnStatMsg');
+        var load = function () {
+          num.textContent = '…'; msg.textContent = '';
+          try {
+            fetch(window.__CNT.get + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+              if (r.status === 404) return { value: 0 };
+              return r.json();
+            }).then(function (d) {
+              if (d && typeof d.value === 'number') { num.textContent = String(d.value); }
+              else if (d && d.error) { num.textContent = '0'; msg.textContent = 'لسه مفيش أجهزة متسجلة.'; }
+              else { num.textContent = '?'; msg.textContent = 'مش قادر أقرأ الرقم دلوقتي.'; }
+            }).catch(function () { num.textContent = '?'; msg.textContent = 'محتاج نت عشان تعرف الرقم.'; });
+          } catch (e) { num.textContent = '?'; msg.textContent = 'محتاج نت عشان تعرف الرقم.'; }
+        };
+        document.getElementById('dnStatR').onclick = load;
+        document.getElementById('dnStatC').onclick = function () { o.remove(); };
+        load();
+      };
+      window.__statTaps = [];
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest || !t.closest('.foot')) return;
+        var now = Date.now();
+        window.__statTaps = window.__statTaps.filter(function (x) { return now - x < 5000; });
+        window.__statTaps.push(now);
+        if (window.__statTaps.length >= 7) { window.__statTaps = []; window.__stats(); }
+      }, true);
       window.__kw = ['المتصفح', 'شاشة الرئيسية', 'سفاري', 'آيفون', 'ايفون', 'iOS', 'iPhone', 'ويب'];
       window.__has = function (v) {
         if (!v) return false;
@@ -175,6 +229,7 @@
       };
 
       window.__NOTES = {
+        17: ['📊 عدّاد حقيقي لعدد الناس اللي ثبّتوا ديني — بيظهر في صفحة مخفية (دوس 7 مرات على اسم المطوّر تحت الصفحة)'],
         16: ['🔔 التطبيق بقى بيحدّث نفسه بنفسه: أول ما تنزل نسخة جديدة هيظهرلك تنبيه، واضغط «حمّل النسخة الجديدة» فينزل التحديث ويتثبّت من غير ما تسيب التطبيق', 'إصلاح صوت باب من أبواب حصن المسلم كان مش بيشتغل'],
         15: ['إصلاح تشغيل إذاعة القرآن الكريم على الموبايل', '🕌 متتبع الصلوات: علّم صلواتك كل يوم وتابع سلسلة التزامك', '🌙 تذكير سورة الملك قبل النوم و☀️ تذكير صلاة الضحى — من صفحة الأذكار', '💧 صفحة الطهارة والصلاة: خطوات الوضوء والغُسل وصفة الصلاة بالترتيب', '📖 التفسير الميسّر مع كل آية في المصحف — دوس «إظهار التفسير» في أي سورة', '🔊 اسمع الأذكار صوت في صفحة حصن المسلم — زرار 🔊 جنب كل باب (محتاجة نت)', '📅 محوّل التاريخ من هجري لميلادي والعكس', '🧠 لعبة اختبر معلوماتك: أسئلة دينية بجولة جديدة كل مرة'],
         14: ['إصلاح رقم النسخة تحت الصفحة الرئيسية وإخفاء شريط التحديث وانت على آخر نسخة'],
