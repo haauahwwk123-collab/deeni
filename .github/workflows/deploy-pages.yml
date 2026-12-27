@@ -14,7 +14,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch the released APK
         run: |
-          curl -fsSL -o /tmp/deeni.apk "https://github.com/haauahwwk123-collab/deeni/releases/download/v21.0/deeni-v21.apk?cb=21a"
+          APK_URL=$(sed -n 's/^APK_URL = "\(.*\)"$/\1/p' deploy/build_docs.py | head -n 1)
+          if [ -z "$APK_URL" ]; then echo "APK_URL not found in deploy/build_docs.py"; exit 1; fi
+          echo "fetching $APK_URL"
+          curl -fsSL -o /tmp/deeni.apk "$APK_URL?cb=$(date +%s)"
           unzip -q /tmp/deeni.apk 'assets/site/*' -d /tmp/apkx
           ls /tmp/apkx/assets/site | wc -l
       - name: Build docs from the APK site
@@ -33,5 +36,5 @@ jobs:
           git config user.name deeni-deploy
           git config user.email actions@users.noreply.github.com
           git add -A docs
-          git commit -m Deploy-v21-web-build-into-docs || true
+          git commit -m "Deploy web build into docs" || true
           git push
