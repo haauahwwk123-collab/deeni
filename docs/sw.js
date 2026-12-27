@@ -1,4 +1,4 @@
-var C = 'deeni-web-v19';
+var C = 'deeni-web-v20';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(
