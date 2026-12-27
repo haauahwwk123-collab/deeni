@@ -92,3 +92,4 @@ count = sum(len(files) for _, _, files in os.walk(DST))
 print("pages %d assets %d total %d" % (len(pages), len(assets), count))
 
 # rebuild docs from the v21.0 release asset
+# rebuild 2
