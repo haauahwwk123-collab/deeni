@@ -4,16 +4,17 @@ on:
 permissions:
   contents: write
 jobs:
-  unpack:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the v19 web build into docs
+      - name: Fetch the released APK
         run: |
-          rm -rf docs
-          mkdir -p docs
-          unzip -q -o deeni-v19-web.zip -d docs
-          ls docs | head
+          curl -fsSL -o /tmp/deeni.apk https://github.com/haauahwwk123-collab/deeni/releases/download/v19.0/deeni-v19.apk
+          unzip -q /tmp/deeni.apk 'assets/site/*' -d /tmp/apkx
+          ls /tmp/apkx/assets/site | wc -l
+      - name: Build docs from the APK site
+        run: python3 deploy/build_docs.py
       - name: Restore adhan audio from the live site
         run: |
           mkdir -p docs/adhan-src
