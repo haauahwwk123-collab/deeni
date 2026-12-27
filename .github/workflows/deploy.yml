@@ -14,6 +14,15 @@ jobs:
           mkdir -p docs
           unzip -q -o deeni-v19-web.zip -d docs
           ls docs | head
+      - name: Restore adhan audio from the live site
+        run: |
+          mkdir -p docs/adhan-src
+          cd docs/adhan-src
+          for f in afasyfajr azeez dohafajr fakhry hadjslimane hamathani imadi qatami
+          do
+            curl -fsSL -O https://haauahwwk123-collab.github.io/deeni/adhan-src/$f.mp3
+          done
+          ls -la
       - name: Commit docs
         run: |
           git config user.name deeni-deploy
