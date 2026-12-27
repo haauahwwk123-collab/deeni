@@ -13,6 +13,8 @@ import sys
 
 SRC = "/tmp/apkx/assets/site"
 DST = "docs"
+CODE = 21
+NAME = "21"
 APK_URL = "https://github.com/haauahwwk123-collab/deeni/releases/download/v21.0/deeni-v21.apk"
 
 if not os.path.isdir(SRC):
@@ -82,14 +84,11 @@ with open(inj, "w", encoding="utf-8") as fh:
 ver = os.path.join(DST, "app-version.json")
 with open(ver, encoding="utf-8") as fh:
     data = json.load(fh)
-data["code"] = 21
-data["name"] = "21"
+data["code"] = CODE
+data["name"] = NAME
 data["apk"] = APK_URL
 with open(ver, "w", encoding="utf-8") as fh:
     json.dump(data, fh, ensure_ascii=False)
 
 count = sum(len(files) for _, _, files in os.walk(DST))
 print("pages %d assets %d total %d" % (len(pages), len(assets), count))
-
-# rebuild docs from the v21.0 release asset
-# rebuild 2
