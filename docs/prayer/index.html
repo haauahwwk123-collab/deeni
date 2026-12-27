@@ -761,7 +761,7 @@ function adhPrayers(){
 }
 function adhSavePrayers(p){ try { localStorage.setItem("deen_adhan_prayers", JSON.stringify(p)); } catch(e){} }
 function adhKey(v){ return "/audio/adhan-" + v + ".mp3"; }
-function adhSrcUrl(v){ var b = (window.__isApp ? "/adhan-p/" : "/adhan-src/"); var u = b + v + ".mp3"; return (window.__abs ? window.__abs(u) : u); }
+function adhSrcUrl(v){ var b = (window.__isApp ? "/adhan-src/" : "/adhan-src/"); var u = b + v + ".mp3"; return (window.__abs ? window.__abs(u) : u); }
 async function adhIsDownloaded(v){
   try { var c = await caches.open("deen-audio-v1"); return !!(await c.match(adhKey(v))); } catch(e){ return false; }
 }

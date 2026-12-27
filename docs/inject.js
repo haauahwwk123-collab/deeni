@@ -205,7 +205,7 @@
           document.getElementById('dnVol').oninput = function () { document.getElementById('dnVolN').textContent = this.value; localStorage.setItem('deen_adhan_vol', this.value); window.__sig = ''; };
           document.getElementById('dnFp').onclick = function () {
             if (window.__fp) { window.__fp.pause(); window.__fp = null; this.textContent = '▶'; return; }
-            var b = (window.__isApp ? '/adhan-p/' : '/adhan-src/'); var a = new Audio((window.__abs ? window.__abs(b) : b) + document.getElementById('dnF').value + '.mp3');
+            var b = (window.__isApp ? '/adhan-src/' : '/adhan-src/'); var a = new Audio((window.__abs ? window.__abs(b) : b) + document.getElementById('dnF').value + '.mp3');
             a.volume = (parseInt(document.getElementById('dnVol').value, 10) || 100) / 100;
             var b = this; a.onended = function () { window.__fp = null; b.textContent = '▶'; };
             window.__fp = a; b.textContent = '⏹'; a.play().catch(function () {});
