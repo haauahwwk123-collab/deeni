@@ -13,7 +13,7 @@ import sys
 
 SRC = "/tmp/apkx/assets/site"
 DST = "docs"
-APK_URL = "https://github.com/haauahwwk123-collab/deeni/releases/download/v20.0/deeni-v20.apk"
+APK_URL = "https://github.com/haauahwwk123-collab/deeni/releases/download/v21.0/deeni-v21.apk"
 
 if not os.path.isdir(SRC):
     sys.exit("missing %s - unzip the APK first" % SRC)
@@ -67,7 +67,7 @@ sw = os.path.join(DST, "sw.js")
 with open(sw, encoding="utf-8") as fh:
     text = fh.read()
 with open(sw, "w", encoding="utf-8") as fh:
-    fh.write(text.replace("deeni-web-v18", "deeni-web-v20"))
+    fh.write(text.replace("deeni-web-v18", "deeni-web-v21"))
 
 inj = os.path.join(DST, "inject.js")
 with open(inj, encoding="utf-8") as fh:
@@ -82,8 +82,8 @@ with open(inj, "w", encoding="utf-8") as fh:
 ver = os.path.join(DST, "app-version.json")
 with open(ver, encoding="utf-8") as fh:
     data = json.load(fh)
-data["code"] = 20
-data["name"] = "20"
+data["code"] = 21
+data["name"] = "21"
 data["apk"] = APK_URL
 with open(ver, "w", encoding="utf-8") as fh:
     json.dump(data, fh, ensure_ascii=False)
