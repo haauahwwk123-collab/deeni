@@ -1,0 +1,24 @@
+name: Fix app-version notes
+on:
+  push:
+    paths:
+      - .github/workflows/fix-app-version.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the corrected app-version.json
+        run: |
+          printf '%s\n' '{"code": 19, "name": "19", "apk": "https://github.com/haauahwwk123-collab/deeni/releases/download/v19.0/deeni-v19.apk", "reinstall": true, "notes": ["⚠️ لو جاي من نسخة 18: امسحها من الموبايل الأول وبعدين ثبّت النسخة الجديدة — التوقيع اتغير مرة واحدة، وبعد كده التحديثات بتنزل فوق بعضها عادي.", "التلاوات اللي نزّلتها وإعداداتك هترجع من الأول مرة واحدة بس بعد المسح.", "🛠️ إصلاح تشغيل الأذان: زرار تفعيل الأذان رجع يشتغل.", "🎨 شكل جديد خالص: واجهة أهدى وأوضح، شريط تحت للتنقل، وكارت للصلاة القادمة بالعد التنازلي.", "🕋 أذكار بعد الصلاة بعدّاد لكل ذكر.", "🌿 وردي اليومي: قرآن وأذكار وسبحة في خطة واحدة وحلقة تقدم.", "🌙 عداد الصيام وسلسلة أيامك.", "📊 تقرير أسبوعي لصلواتك ووردك.", "🏅 إنجازاتي: شارات على التزامك.", "📅 مناسبات السنة الهجرية الجاية.", "🔍 بحث شامل في القرآن والأذكار والأدعية والأسماء.", "🛠️ إصلاحات: صفحات نسخة الآيفون بقت تفتح، وصوت معاينة الأذان رجع يشتغل في التطبيق."]}' > docs/app-version.json
+          python3 -c "import json; d=json.load(open('docs/app-version.json')); print(d['code'], len(d['notes']))"
+      - name: Commit
+        run: |
+          git config user.name deeni-deploy
+          git config user.email actions@users.noreply.github.com
+          git add docs/app-version.json
+          git commit -m Fix-app-version-notes || true
+          git push
