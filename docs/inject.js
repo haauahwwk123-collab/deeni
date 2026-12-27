@@ -28,6 +28,8 @@
         try { window.DeeniNative.enable(); } catch (e) {}
         setTimeout(window.notifUI, 1500);
       };
+      window.__dnNotifUI = window.notifUI;
+      window.__dnEnableNotif = window.enableNotif;
       window.remSave = async function () {
         var n = document.getElementById('remNote');
         var t = { morning: document.getElementById('remM').value, evening: document.getElementById('remE').value };
@@ -161,7 +163,8 @@
         st.textContent += 'html,body{-webkit-tap-highlight-color:transparent}a,button,.card,.pbtn,.btn,.pill,select,input,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}a,button,.card,.pbtn,.btn,.pill{transition:transform .12s ease,opacity .12s ease,filter .12s ease}.card:active,.pbtn:active,.btn:active,.pill:active,button:active{transform:scale(.96);filter:brightness(1.15)}@keyframes dnIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.wrap{animation:dnIn .28s ease-out}';
         document.head.appendChild(st);
       };
-      window.__V = {fakhry:'صباح فخري', azeez:'عاقب عزيز', qatami:'ناصر القطامي', hamathani:'ماجد الهمذاني', imadi:'أحمد العمادي', hadjslimane:'مختار حاج سليمان'};
+      window.__V = {fakhry:'صباح فخري', azeez:'عاقب عزيز', qatami:'ناصر القطامي', hamathani:'ماجد الهمذاني', imadi:'أحمد العمادي', hadjslimane:'مختار حاج سليمان', aishatu:'أذان (تسجيل مفتوح)', synagda:'أذان هادي (تسجيل مفتوح)', andrewler:'أذان مسجد (تسجيل مفتوح)', mahfoud:'أذان المغرب (تسجيل مفتوح)'};
+      window.__VL = {fakhry:'ملكية عامة — ويكيميديا كومنز', azeez:'CC BY-SA 4.0 — ويكيميديا كومنز', qatami:'ملكية عامة — إنترنت أرشيف', hamathani:'ملكية عامة — إنترنت أرشيف', imadi:'ملكية عامة — إنترنت أرشيف', hadjslimane:'ملكية عامة — إنترنت أرشيف', dohafajr:'ملكية عامة — ويكيميديا كومنز', afasyfajr:'ملكية عامة — ويكيميديا كومنز', aishatu:'CC0 — ويكيميديا كومنز (Aishatu98)', synagda:'CC0 — ويكيميديا كومنز (Adam-synagda)', andrewler:'CC BY-SA 4.0 — ويكيميديا كومنز (Andrewler)', mahfoud:'CC BY-SA 4.0 — ويكيميديا كومنز (Mahfoudou)'};
       window.__F = {dohafajr:'أذان الفجر - الدوحة (الافتراضي)', afasyfajr:'أذان الفجر - مشاري العفاسي'};
       window.__fp = null;
       window.__voiceUI = function () {
@@ -175,6 +178,16 @@
             if (!has) { var o = document.createElement('option'); o.value = k2; o.textContent = '🎙 ' + window.__V[k2]; sel.appendChild(o); }
           }
           if (document.getElementById('dnSet')) return;
+          try {
+            var lic = document.getElementById('dnLic');
+            if (!lic) {
+              lic = document.createElement('div'); lic.id = 'dnLic'; lic.className = 'aud-note';
+              lic.style.cssText = 'margin-top:6px';
+              sel.parentNode.parentNode.insertBefore(lic, sel.parentNode.nextSibling);
+              var upd = function () { var k = sel.value; lic.textContent = 'الترخيص: ' + ((window.__VL && window.__VL[k]) || 'غير محدد') + ' — الأصوات مضمّنة في التطبيق وتشتغل بدون نت.'; };
+              sel.addEventListener('change', upd); upd();
+            }
+          } catch (e) {}
           var box = document.createElement('div'); box.id = 'dnSet';
           var fv = localStorage.getItem('deen_adhan_fvoice') || 'dohafajr';
           var vol = localStorage.getItem('deen_adhan_vol') || '100';
@@ -192,7 +205,7 @@
           document.getElementById('dnVol').oninput = function () { document.getElementById('dnVolN').textContent = this.value; localStorage.setItem('deen_adhan_vol', this.value); window.__sig = ''; };
           document.getElementById('dnFp').onclick = function () {
             if (window.__fp) { window.__fp.pause(); window.__fp = null; this.textContent = '▶'; return; }
-            var a = new Audio('/adhan-src/' + document.getElementById('dnF').value + '.mp3');
+            var b = (window.__isApp ? '/adhan-p/' : '/adhan-src/'); var a = new Audio((window.__abs ? window.__abs(b) : b) + document.getElementById('dnF').value + '.mp3');
             a.volume = (parseInt(document.getElementById('dnVol').value, 10) || 100) / 100;
             var b = this; a.onended = function () { window.__fp = null; b.textContent = '▶'; };
             window.__fp = a; b.textContent = '⏹'; a.play().catch(function () {});
@@ -230,7 +243,7 @@
         } catch (e) {}
       };
 
-      window.__NOTES = {
+      window.__NOTES = {"19": ["🎨 شكل جديد خالص: واجهة أهدى وأوضح، وشريط تحت للتنقل بين الأقسام.", "🕌 كارت الصلاة القادمة في الرئيسية بالعد التنازلي.", "🕋 أذكار بعد الصلاة بعدّاد لكل ذكر.", "🌿 وردي اليومي: قرآن وأذكار وسبحة في خطة واحدة.", "🌙 عداد الصيام وسلسلة أيامك.", "📊 تقرير أسبوعي لصلواتك ووردك.", "🏅 إنجازاتي: شارات على التزامك.", "📅 مناسبات السنة الهجرية الجاية.", "🔍 بحث شامل في القرآن والأذكار والأدعية والأسماء.", "🛠️ إصلاحات: صفحات نسخة الآيفون بقت تفتح، وصوت معاينة الأذان رجع يشتغل في التطبيق."],
         18: ['تحسينات وإصلاحات في التطبيق'],
         17: ['تحسينات وإصلاحات في التطبيق'],
         16: ['🔔 التطبيق بقى بيحدّث نفسه بنفسه: أول ما تنزل نسخة جديدة هيظهرلك تنبيه، واضغط «حمّل النسخة الجديدة» فينزل التحديث ويتثبّت من غير ما تسيب التطبيق', 'إصلاح صوت باب من أبواب حصن المسلم كان مش بيشتغل'],
@@ -298,13 +311,14 @@
         } else if (code > seen) localStorage.setItem('dn_seen_code', String(code));
         try {
           fetch('https://haauahwwk123-collab.github.io/deeni/app-version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-            if (d && d.code > code && localStorage.getItem('dn_upd_seen') !== String(d.code) && !document.getElementById('dnUpdDl') && !document.getElementById('dnModalB')) {
+            if (d && window.DeeniNative && window.DeeniNative.versionCode && d.code > code && localStorage.getItem('dn_upd_seen') !== String(d.code) && !document.getElementById('dnUpdDl') && !document.getElementById('dnModalB')) {
               window.__updModal(d);
             }
           }).catch(function () {});
         } catch (e) {}
       };
       setTimeout(window.__upd, 1500);
+      document.addEventListener('DOMContentLoaded', function () { try { window.__voiceUI(); window.__salUI(); } catch (e) {} });
       window.__glass(); window.__voiceUI(); window.__salUI(); window.__run = function () { try { window.DeeniNative.setVoices(localStorage.getItem('deen_adhan_voice') || 'fakhry', localStorage.getItem('deen_adhan_fvoice') || 'dohafajr', localStorage.getItem('deen_adhan_vol') || '100'); } catch (e) {} };
       window.__scan(); window.__ver();
       try {
