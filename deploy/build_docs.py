@@ -70,8 +70,14 @@ for name in pages:
     with open(out, encoding="utf-8") as fh:
         text = fh.read()
     if "DEEN_VERSION" not in text:
-        continue
-    text = _re.sub(r"var DEEN_VERSION = \d+;", "var DEEN_VERSION = %d;" % CODE, text)
+        # pages that never carried the constant still need the web build's version,
+        # otherwise the web stub reports 0 and offers an update that does not exist
+        if "</head>" in text:
+            text = text.replace("</head>", "<script>var DEEN_VERSION = %d;</script>\n</head>" % CODE, 1)
+        else:
+            text = "<script>var DEEN_VERSION = %d;</script>\n" % CODE + text
+    else:
+        text = _re.sub(r"var DEEN_VERSION = \d+;", "var DEEN_VERSION = %d;" % CODE, text)
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(text)
 for name in assets:
