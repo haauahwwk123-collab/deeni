@@ -37,7 +37,7 @@ if (!window.DeeniNative) window.DeeniNative = {
   previewSalVoice: function (v) {
     try { new Audio(v === 'sal_voice2' ? '/sal_voice2.mp3' : '/sal_voice1.mp3').play().catch(function () {}); } catch (e) {}
   },
-  versionCode: function () { return '19'; },
+  versionCode: function () { return String(parseInt(window.DEEN_VERSION, 10) || 0); },
   testFajr: function () { window.DeeniNative.enable(); },
   test: function () { window.DeeniNative.enable(); },
   sync: function () {}, syncA: function () {}, syncB: function () {}, syncC: function () {},

@@ -130,31 +130,16 @@
           list.forEach(function (x) { var r = window.__fix(x.nodeValue.trim()); if (r) x.nodeValue = r; });
         } catch (e) {}
       };
-      try {
-        window.__ver = function () {
-          var v = document.getElementById('verNum'), d = document.getElementById('dnVer');
-          var code = '';
-          try { var c = parseInt(window.DeeniNative.versionCode(), 10); if (c > 0) code = String(c); } catch (e) {}
-          if (v) {
-            if (d) d.remove();
-            if (code && !v.getAttribute('data-dn')) { v.setAttribute('data-dn', '1'); v.textContent = code + ' (تطبيق ' + code + ')'; }
-          } else if (!d && code) {
-            var vd = document.createElement('div');
-            vd.id = 'dnVer';
-            vd.style.cssText = 'text-align:center;font-size:11px;padding:14px 0 90px;color:rgba(232,224,207,.4)';
-            vd.textContent = 'ديني للأندرويد · نسخة ' + code;
-            document.body.appendChild(vd);
-          }
-        };
-        if (false) {
-          var vd = document.createElement('div');
-          vd.id = 'dnVer';
-          vd.style.cssText = 'text-align:center;font-size:11px;padding:14px 0 90px;color:rgba(232,224,207,.4)';
-          vd.textContent = 'ديني للأندرويد · نسخة 10';
-          document.body.appendChild(vd);
-        }
-      } catch (e) {}
-
+      window.__verCode = function () {
+        var c = 0;
+        try { c = parseInt(window.DeeniNative && window.DeeniNative.versionCode(), 10) || 0; } catch (e) {}
+        return c || parseInt(window.DEEN_VERSION, 10) || 0;
+      };
+      window.__ver = function () {
+        var v = document.getElementById('verNum'), code = window.__verCode();
+        if (v && code && v.textContent !== String(code)) v.textContent = String(code);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', window.__ver); else window.__ver();
       window.__glass = function () {
         if (document.getElementById('dnGlass')) return;
         var st = document.createElement('style'); st.id = 'dnGlass';
@@ -205,7 +190,7 @@
           document.getElementById('dnVol').oninput = function () { document.getElementById('dnVolN').textContent = this.value; localStorage.setItem('deen_adhan_vol', this.value); window.__sig = ''; };
           document.getElementById('dnFp').onclick = function () {
             if (window.__fp) { window.__fp.pause(); window.__fp = null; this.textContent = '▶'; return; }
-            var b = (window.__isApp ? '/adhan-src/' : '/adhan-src/'); var a = new Audio((window.__abs ? window.__abs(b) : b) + document.getElementById('dnF').value + '.mp3');
+            var b = '/adhan-src/'; var a = new Audio((window.__abs ? window.__abs(b) : b) + document.getElementById('dnF').value + '.mp3');
             a.volume = (parseInt(document.getElementById('dnVol').value, 10) || 100) / 100;
             var b = this; a.onended = function () { window.__fp = null; b.textContent = '▶'; };
             window.__fp = a; b.textContent = '⏹'; a.play().catch(function () {});
@@ -243,7 +228,7 @@
         } catch (e) {}
       };
 
-      window.__NOTES = {"19": ["🎨 شكل جديد خالص: واجهة أهدى وأوضح، وشريط تحت للتنقل بين الأقسام.", "🕌 كارت الصلاة القادمة في الرئيسية بالعد التنازلي.", "🕋 أذكار بعد الصلاة بعدّاد لكل ذكر.", "🌿 وردي اليومي: قرآن وأذكار وسبحة في خطة واحدة.", "🌙 عداد الصيام وسلسلة أيامك.", "📊 تقرير أسبوعي لصلواتك ووردك.", "🏅 إنجازاتي: شارات على التزامك.", "📅 مناسبات السنة الهجرية الجاية.", "🔍 بحث شامل في القرآن والأذكار والأدعية والأسماء.", "🛠️ إصلاحات: صفحات نسخة الآيفون بقت تفتح، وصوت معاينة الأذان رجع يشتغل في التطبيق."],
+      window.__NOTES = {"22": ["🛠️ رقم النسخة جوه التطبيق بقى يعرض النسخة المثبتة فعلاً، مش رقم قديم.", "🛠️ إعدادات الأذان والأصوات بقت تتطبق أول ما التطبيق يفتح.", "🛠️ صفحات ناقصة بقت بتشتغل زي باقي التطبيق: البحث، وردي، الحفظ، التقرير، الإنجازات، المناسبات، أذكار بعد الصلاة.", "⚠️ لو جاي من نسخة 18: امسحها الأول وبعدين ثبّت النسخة الجديدة."], "19": ["🎨 شكل جديد خالص: واجهة أهدى وأوضح، وشريط تحت للتنقل بين الأقسام.", "🕌 كارت الصلاة القادمة في الرئيسية بالعد التنازلي.", "🕋 أذكار بعد الصلاة بعدّاد لكل ذكر.", "🌿 وردي اليومي: قرآن وأذكار وسبحة في خطة واحدة.", "🌙 عداد الصيام وسلسلة أيامك.", "📊 تقرير أسبوعي لصلواتك ووردك.", "🏅 إنجازاتي: شارات على التزامك.", "📅 مناسبات السنة الهجرية الجاية.", "🔍 بحث شامل في القرآن والأذكار والأدعية والأسماء.", "🛠️ إصلاحات: صفحات نسخة الآيفون بقت تفتح، وصوت معاينة الأذان رجع يشتغل في التطبيق."],
         18: ['تحسينات وإصلاحات في التطبيق'],
         17: ['تحسينات وإصلاحات في التطبيق'],
         16: ['🔔 التطبيق بقى بيحدّث نفسه بنفسه: أول ما تنزل نسخة جديدة هيظهرلك تنبيه، واضغط «حمّل النسخة الجديدة» فينزل التحديث ويتثبّت من غير ما تسيب التطبيق', 'إصلاح صوت باب من أبواب حصن المسلم كان مش بيشتغل'],
@@ -320,10 +305,12 @@
       setTimeout(window.__upd, 1500);
       document.addEventListener('DOMContentLoaded', function () { try { window.__voiceUI(); window.__salUI(); } catch (e) {} });
       window.__glass(); window.__voiceUI(); window.__salUI(); window.__run = function () { try { window.DeeniNative.setVoices(localStorage.getItem('deen_adhan_voice') || 'fakhry', localStorage.getItem('deen_adhan_fvoice') || 'dohafajr', localStorage.getItem('deen_adhan_vol') || '100'); } catch (e) {} };
-      window.__scan(); window.__ver();
-      try {
-        new MutationObserver(function () { window.__scan(); window.__ver(); window.__voiceUI(); window.__salUI(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
-      } catch (e) {}
+      var __after = function () {
+        try { window.__scan(); window.__ver(); window.__voiceUI(); window.__salUI(); } catch (e) {}
+        try { new MutationObserver(function () { window.__scan(); window.__ver(); window.__voiceUI(); window.__salUI(); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+      };
+      document.addEventListener('DOMContentLoaded', __after);
+      if (document.readyState !== 'loading') { try { __after(); } catch (e) {} }
     }
     if (document.getElementById('notifBtn') && window.notifUI) window.notifUI();
     var loc = localStorage.getItem('deen_loc') || '';

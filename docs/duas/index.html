@@ -756,7 +756,7 @@ body.mp-page .mp-nav{margin-bottom:6px}
 </div>
 
 <script>
-var DEEN_VERSION = 19;
+var DEEN_VERSION = 22;
 try { if (localStorage.getItem('deen_night') === '1') document.body.classList.add('night'); } catch(e){}
 function nightToggle(){ var on = document.body.classList.toggle('night'); try { localStorage.setItem('deen_night', on ? '1' : '0'); } catch(e){} }
 function statPing(o){ try { if (!window.__isApp) return; if (navigator.onLine) navigator.sendBeacon('/stats/ping', new Blob([JSON.stringify(o)], {type:'application/json'})); } catch(e){} }

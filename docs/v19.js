@@ -372,7 +372,9 @@
     /* جديد v19 */
     var secT = document.createElement('div');
     secT.className = 'sec-title';
-    secT.innerHTML = '<b>جديد في النسخة ١٩</b><i></i><small>كل حاجة شغالة أوفلاين</small>';
+    var __vc = (typeof window.__verCode === 'function') ? window.__verCode() : 0;
+    var __vn = __vc ? ' ' + String(__vc).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) : '';
+    secT.innerHTML = '<b>جديد في النسخة' + __vn + '</b><i></i><small>كل حاجة شغالة أوفلاين</small>';
     card.parentNode.insertBefore(secT, card.nextSibling);
     var ng = document.createElement('div');
     ng.className = 'grid';
